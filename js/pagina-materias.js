@@ -90,6 +90,27 @@ function montarCandidato(form, modalidades) {
   });
 }
 
+function renderBadgesModalidades(disc) {
+  const badges = [];
+  const pLic = disc.perfis?.licenciatura;
+  const pBach = disc.perfis?.bacharelado;
+  if (pLic) {
+    badges.push(
+      el('span', { class: 'badge badge-lic' },
+        `Lic: ${pLic.tipo === 'obrigatoria' ? `Obg${pLic.semestreSugerido ? ` (${pLic.semestreSugerido}º)` : ''}` : 'Opt'}`
+      )
+    );
+  }
+  if (pBach) {
+    badges.push(
+      el('span', { class: 'badge badge-bach' },
+        `Bach: ${pBach.tipo === 'obrigatoria' ? `Obg${pBach.semestreSugerido ? ` (${pBach.semestreSugerido}º)` : ''}` : 'Opt'}`
+      )
+    );
+  }
+  return badges;
+}
+
 const ui = {
   idOriginal: null,
   form: null,
@@ -244,8 +265,54 @@ function renderizarPagina(app) {
   }
   renderTurmas();
 
-  // Seletores pesquisáveis de pré-requisitos e correquisitos
+  // Seletores pesquisáveis de pré-requisitos e correquisitos + chips removíveis
+  const resumoChipsEl = el('div', { class: 'chips-lista' });
   const listaReqsBox = el('div', { class: 'subbloco', style: 'max-height: 240px; overflow-y: auto;' });
+
+  function renderChipsRequisitos() {
+    limpar(resumoChipsEl);
+    if (!ui.form.prerequisitos.length && !ui.form.correquisitos.length) {
+      resumoChipsEl.appendChild(el('span', { class: 'texto-suave' }, 'Nenhum pré-requisito ou correquisito marcado.'));
+      return;
+    }
+    for (const id of ui.form.prerequisitos) {
+      resumoChipsEl.appendChild(
+        el('span', { class: 'chip' },
+          el('span', null, `Pré: ${id}`),
+          el('button', {
+            type: 'button',
+            class: 'btn btn-pequeno',
+            style: 'min-height: 26px; padding: 0 0.4rem;',
+            'aria-label': `Remover pré-requisito ${id}`,
+            onClick: () => {
+              ui.form.prerequisitos = ui.form.prerequisitos.filter((x) => x !== id);
+              renderChipsRequisitos();
+              renderListaRequisitos();
+            }
+          }, '✕')
+        )
+      );
+    }
+    for (const id of ui.form.correquisitos) {
+      resumoChipsEl.appendChild(
+        el('span', { class: 'chip' },
+          el('span', null, `Correq: ${id}`),
+          el('button', {
+            type: 'button',
+            class: 'btn btn-pequeno',
+            style: 'min-height: 26px; padding: 0 0.4rem;',
+            'aria-label': `Remover correquisito ${id}`,
+            onClick: () => {
+              ui.form.correquisitos = ui.form.correquisitos.filter((x) => x !== id);
+              renderChipsRequisitos();
+              renderListaRequisitos();
+            }
+          }, '✕')
+        )
+      );
+    }
+  }
+
   function renderListaRequisitos() {
     limpar(listaReqsBox);
     const termo = normalizarBusca(ui.buscaReqs);
@@ -286,6 +353,7 @@ function renderizarPagina(app) {
                   } else {
                     ui.form.prerequisitos = ui.form.prerequisitos.filter((x) => x !== d.id);
                   }
+                  renderChipsRequisitos();
                   renderListaRequisitos();
                 }
               })
@@ -302,6 +370,7 @@ function renderizarPagina(app) {
                   } else {
                     ui.form.correquisitos = ui.form.correquisitos.filter((x) => x !== d.id);
                   }
+                  renderChipsRequisitos();
                   renderListaRequisitos();
                 }
               })
@@ -312,10 +381,11 @@ function renderizarPagina(app) {
     );
     listaReqsBox.appendChild(tabela);
   }
+  renderChipsRequisitos();
   renderListaRequisitos();
 
   const perfisCampos = el('div', { class: 'subbloco pilha', style: 'gap: 0.5rem;' },
-    el('strong', null, 'Enquadramento por modalidade'),
+    el('strong', null, '2. Enquadramento por modalidade'),
     app.modalidades.map((m) => {
       const p = ui.form.perfis[m.id] || { aplica: false, tipo: 'optativa', semestreSugerido: '' };
       ui.form.perfis[m.id] = p;
@@ -401,6 +471,7 @@ function renderizarPagina(app) {
   },
   el('h2', null, ui.idOriginal ? `Editar matéria (${ui.idOriginal})` : 'Nova matéria'),
   errosEl,
+  el('strong', { class: 'texto-suave' }, '1. Dados básicos'),
   el('div', { class: 'form-grade' },
     el('div', { class: 'campo-bloco' },
       el('label', { for: 'mat-id' }, 'Código (2–20 caracteres)'),
@@ -481,7 +552,7 @@ function renderizarPagina(app) {
   perfisCampos,
   el('div', { class: 'pilha', style: 'gap: 0.5rem;' },
     el('div', { class: 'card-acoes' },
-      el('strong', null, 'Turmas e horários'),
+      el('strong', null, '3. Turmas e horários'),
       el('button', {
         type: 'button',
         class: 'btn btn-secundario btn-pequeno',
@@ -496,7 +567,8 @@ function renderizarPagina(app) {
     turmasBox
   ),
   el('div', { class: 'pilha', style: 'gap: 0.45rem;' },
-    el('strong', null, `Pré-requisitos (${ui.form.prerequisitos.join(', ') || 'nenhum'}) • Correquisitos (${ui.form.correquisitos.join(', ') || 'nenhum'})`),
+    el('strong', null, '4. Pré-requisitos e correquisitos'),
+    resumoChipsEl,
     el('input', {
       type: 'search',
       class: 'controle-input',
@@ -554,6 +626,7 @@ function renderizarPagina(app) {
                 el('div', { class: 'card-titulo' },
                   el('strong', null, `${d.id} — ${d.nome}`),
                   el('div', { class: 'card-detalhes' }, `${d.creditos} cr (${d.cargaHoraria}h) • Oferta: ${rotuloOferta(d)}`),
+                  el('div', { class: 'card-badges', style: 'margin-top: 0.25rem;' }, renderBadgesModalidades(d)),
                   el('div', { class: 'card-detalhes' }, turmasTxt),
                   d.prerequisitos?.length ? el('div', { class: 'card-detalhes' }, `Pré-req.: ${d.prerequisitos.join(', ')}`) : null,
                   d.correquisitos?.length ? el('div', { class: 'card-detalhes' }, `Correq.: ${d.correquisitos.join(', ')}`) : null
@@ -636,7 +709,10 @@ function renderizarPagina(app) {
               el('strong', null, `${d.id} — ${d.nome}`),
               el('div', { class: 'card-detalhes' }, `${d.creditos} cr (${d.cargaHoraria}h) • Oferta: ${rotuloOferta(d)}`)
             ),
-            el('span', { class: 'badge' }, 'Oficial')
+            el('div', { class: 'card-badges' },
+              renderBadgesModalidades(d),
+              el('span', { class: 'badge' }, 'Oficial')
+            )
           ),
           d.prerequisitos?.length ? el('div', { class: 'card-detalhes' }, `Pré-req.: ${d.prerequisitos.join(', ')}`) : null,
           d.turmas?.length ? el('div', { class: 'card-detalhes' }, d.turmas.map((t) => `T.${t.id}: ${descreverTurma(t)}`).join(' | ')) : null

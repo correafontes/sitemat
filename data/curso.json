@@ -23,6 +23,11 @@
     "Minuta de horários 2027 do IGCE - Unesp Rio Claro, currículo 2023 (atualizada em 18/11/2026)"
   ],
   "avisoGeral": "Este site é uma ferramenta de apoio e não substitui o sistema oficial de matrícula nem a orientação da coordenação do curso.",
+  "duplaModalidade": {
+    "suportada": true,
+    "prazoPlanejamentoDuplo": 16,
+    "notaOficial": "Pelo PPP 2023 (p. 65), após concluir uma modalidade dentro do prazo máximo de integralização (12 semestres / 6 anos), o estudante pode renovar a matrícula e cursar as disciplinas restantes para obter o outro título. Também é possível cursar disciplinas das duas modalidades em paralelo (caminho misto). Confirme sempre a ordem de colação de grau e o aproveitamento de ATPA/Atividades Complementares com a coordenação."
+  },
   "modalidades": [
     {
       "id": "licenciatura",

@@ -8,6 +8,7 @@ import {
   importarBackupParaEstado
 } from './armazenamento.js';
 import { VERSAO_ESTADO } from './core/estado.js';
+import { MODALIDADE_AMBAS } from './core/catalogo.js';
 
 export const PAGINAS = [
   { href: './index.html', rotulo: 'Montador de grade', chave: 'montador' },
@@ -16,8 +17,8 @@ export const PAGINAS = [
   { href: './planejador.html', rotulo: 'Planejador de rotas', chave: 'planejador' }
 ];
 
-function montarBanner(classe, titulo, texto, acao = null) {
-  return el('div', { class: `aviso-caixa aviso-${classe}`, role: classe === 'erro' ? 'alert' : 'status' },
+function montarBanner(classe, titulo, texto, acao = null, compacto = false) {
+  return el('div', { class: `aviso-caixa${compacto ? ' aviso-compacto' : ''} aviso-${classe}`, role: classe === 'erro' ? 'alert' : 'status' },
     el('div', { class: 'aviso-conteudo' },
       titulo ? el('strong', null, `${titulo}: `) : null,
       el('span', null, texto)
@@ -66,11 +67,27 @@ export async function iniciarAplicacao({ paginaAtiva, aoAtualizar }) {
     },
     modalidadeAtual() {
       const m = app.estado.aluno?.modalidade;
+      if (m === MODALIDADE_AMBAS && dadosOficiais.modalidadeIds.length >= 2) return MODALIDADE_AMBAS;
       if (m && dadosOficiais.modalidadeIds.includes(m)) return m;
       return dadosOficiais.modalidadePadrao;
     },
+    infoModalidadesPorId() {
+      return Object.fromEntries(dadosOficiais.modalidades.map((m) => [m.id, m]));
+    },
     infoModalidadeAtual() {
       const id = app.modalidadeAtual();
+      if (id === MODALIDADE_AMBAS) {
+        const porId = app.infoModalidadesPorId();
+        return {
+          id: MODALIDADE_AMBAS,
+          nome: 'Licenciatura + Bacharelado',
+          creditosOptativas: Math.max(porId.licenciatura?.creditosOptativas ?? 0, porId.bacharelado?.creditosOptativas ?? 0),
+          horasAtividades: porId.licenciatura?.horasAtividades ?? porId.bacharelado?.horasAtividades ?? 0,
+          nomeAtividades: 'ATPA / Atividades Complementares',
+          trabalhoConclusao: false,
+          textoRequisitos: 'Integralização combinada das duas modalidades (núcleo comum + específicas da Licenciatura com estágios + específicas do Bacharelado + 8 créditos de optativas do rol da Licenciatura).'
+        };
+      }
       return dadosOficiais.modalidades.find((m) => m.id === id) || dadosOficiais.modalidades[0] || null;
     },
     limiteCreditosAtual() {
@@ -131,17 +148,27 @@ export async function iniciarAplicacao({ paginaAtiva, aoAtualizar }) {
     limpar(cabecalhoEl);
 
     const modAtual = app.modalidadeAtual();
-    const selModalidade = el('select', {
-      id: 'seletor-modalidade-global',
-      class: 'controle-select',
-      'aria-label': 'Habilitação do curso',
-      onChange: (e) => {
-        app.estado.aluno.modalidade = e.target.value;
-        app.salvar({ renderizar: true });
-      }
+    const opcoesModalidade = app.modalidades.map((m) => ({ id: m.id, nome: m.nome }));
+    if (app.modalidades.length >= 2) {
+      opcoesModalidade.push({ id: MODALIDADE_AMBAS, nome: 'Lic + Bach' });
+    }
+    const grupoModalidade = el('div', {
+      class: 'seletor-modalidade',
+      role: 'radiogroup',
+      'aria-label': 'Habilitação ativa do curso'
     },
-    app.modalidades.map((m) =>
-      el('option', { value: m.id, selected: m.id === modAtual }, m.nome)
+    opcoesModalidade.map((op) =>
+      el('button', {
+        type: 'button',
+        role: 'radio',
+        class: `mod-pill${modAtual === op.id ? ' ativo' : ''}`,
+        'aria-checked': String(modAtual === op.id),
+        onClick: () => {
+          if (app.estado.aluno.modalidade === op.id) return;
+          app.estado.aluno.modalidade = op.id;
+          app.salvar({ renderizar: true });
+        }
+      }, op.nome)
     ));
 
     if (!inputBackup) {
@@ -179,10 +206,7 @@ export async function iniciarAplicacao({ paginaAtiva, aoAtualizar }) {
         )
       ),
       el('div', { class: 'cabecalho-controles' },
-        el('div', { class: 'campo-inline' },
-          el('label', { for: 'seletor-modalidade-global', class: 'rotulo-compacto' }, 'Modalidade'),
-          selModalidade
-        ),
+        grupoModalidade,
         el('div', { class: 'acoes-backup' },
           el('button', { type: 'button', class: 'btn btn-secundario', onClick: executarExportacaoBackup }, 'Exportar backup'),
           el('button', { type: 'button', class: 'btn btn-secundario', onClick: () => inputBackup.click() }, 'Importar backup'),
@@ -225,12 +249,12 @@ export async function iniciarAplicacao({ paginaAtiva, aoAtualizar }) {
 
     if (app.curso.horariosReferencia?.texto) {
       faixasEl.appendChild(
-        montarBanner('info', 'Referência dos horários', app.curso.horariosReferencia.texto)
+        montarBanner('info', 'Referência dos horários', app.curso.horariosReferencia.texto, null, true)
       );
     }
 
     if (app.avisoStorage) {
-      faixasEl.appendChild(montarBanner('aviso', 'Armazenamento local', app.avisoStorage));
+      faixasEl.appendChild(montarBanner('aviso', 'Armazenamento local', app.avisoStorage, null, true));
     }
 
     if (app.catalogo.ignoradas.length > 0) {

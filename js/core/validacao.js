@@ -243,6 +243,8 @@ export function validarCurso(obj) {
 }
 
 /** Valida data/planos.json. */
+const MODALIDADES_ALVO_PLANO = ['atual', 'licenciatura', 'bacharelado', 'lic-bach', 'bach-lic', 'misto', 'comparar'];
+
 export function validarPlanos(obj) {
   if (!obj || obj.versao !== 1 || !Array.isArray(obj.planos)) return ['data/planos.json deve ter { "versao": 1, "planos": [...] }.'];
   const erros = [];
@@ -252,6 +254,9 @@ export function validarPlanos(obj) {
     ids.add(p.id);
     if (!p.nome) erros.push(`planos.json: plano ${p.id} sem nome.`);
     if (!['sugerida', 'minimizarSemestres'].includes(p.estrategia)) erros.push(`planos.json: estratégia desconhecida em ${p.id}.`);
+    if (p.modalidadeAlvo != null && !MODALIDADES_ALVO_PLANO.includes(p.modalidadeAlvo)) {
+      erros.push(`planos.json: modalidadeAlvo desconhecida em ${p.id} (${p.modalidadeAlvo}).`);
+    }
     const mc = p.opcoes?.maxCreditos;
     if (mc != null && mc !== 'limite' && (!inteiro(mc) || mc < 1)) erros.push(`planos.json: maxCreditos inválido em ${p.id}.`);
   }

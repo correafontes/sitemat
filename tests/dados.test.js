@@ -26,6 +26,7 @@ describe('Dados oficiais do curso (data/*.json)', async () => {
     assert.equal(modPorId.bacharelado.creditosOptativas, 8);
     assert.equal(modPorId.licenciatura.trabalhoConclusao, false);
     assert.equal(modPorId.bacharelado.trabalhoConclusao, false);
+    assert.equal(curso.duplaModalidade?.suportada, true);
   });
 
   it('disciplinas.json passa na validação oficial e não possui ciclos', () => {
@@ -84,9 +85,9 @@ describe('Dados oficiais do curso (data/*.json)', async () => {
     }
   });
 
-  it('planos.json passa na validação e define sugerida, rapido e reduzida', () => {
+  it('planos.json passa na validação e define os planos de 1 e 2 modalidades', () => {
     assert.deepEqual(validarPlanos(planosJson), []);
     const ids = planosJson.planos.map((p) => p.id);
-    assert.deepEqual(ids, ['sugerida', 'rapido', 'reduzida']);
+    assert.deepEqual(ids, ['sugerida', 'rapido', 'reduzida', 'dupla-lic-bach', 'dupla-bach-lic', 'dupla-misto']);
   });
 });

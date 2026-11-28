@@ -1,6 +1,7 @@
 import { el, limpar, normalizarBusca } from './dom.js';
 import { iniciarAplicacao } from './app.js';
 import {
+  MODALIDADE_AMBAS,
   perfilDe,
   tipoDe,
   rotuloOferta,
@@ -34,10 +35,19 @@ function limparSuposicoesSeNecessario(estado) {
   estado.rascunho.origem = null;
 }
 
+function badgeAbrangencia(perfil, modalidade) {
+  if (modalidade !== MODALIDADE_AMBAS || !perfil?.abrangencia) return null;
+  if (perfil.abrangencia === 'comum') return el('span', { class: 'badge badge-comum' }, 'Comum (Lic+Bach)');
+  if (perfil.abrangencia === 'licenciatura') return el('span', { class: 'badge badge-lic' }, 'Só Licenciatura');
+  if (perfil.abrangencia === 'bacharelado') return el('span', { class: 'badge badge-bach' }, 'Só Bacharelado');
+  if (perfil.abrangencia === 'optativa-bach') return el('span', { class: 'badge badge-bach' }, 'Opt. Bach.');
+  return el('span', { class: 'badge badge-opt' }, 'Opt. Lic+Bach');
+}
+
 function adicionarDisciplinaNaGrade(app, disc) {
   const selecao = app.estado.rascunho.selecao;
   if (selecao.some((item) => item.id === disc.id)) return;
-  const turmaId = turmaInicial(disc, (d, t) => !turmaCabeNaGrade(d, t, selecao, app.catalogo.indice));
+  const turmaId = turmaInicial(disc, (t) => !turmaCabeNaGrade(disc, t, selecao, app.catalogo.indice));
   selecao.push({ id: disc.id, turmaId: turmaId || null });
   ui.idFocada = disc.id;
   app.salvar();
@@ -113,11 +123,13 @@ function renderizarPagina(app) {
   const cores = mapaCoresGrade(rascunho.selecao);
   const excesso = analise.totais.creditos > limite;
 
-  // Cabeçalho da página
+  const modInfo = app.infoModalidadeAtual();
   const tituloBloco = el('div', { class: 'cabecalho-pagina' },
     el('div', null,
       el('h1', null, 'Montador de grade horária'),
-      el('p', { class: 'texto-suave' }, 'Adicione disciplinas ao lado para ver imediatamente horários, pré-requisitos e créditos.')
+      el('p', { class: 'texto-suave' },
+        `Habilitação em foco: ${modInfo?.nome || modalidade} — adicione disciplinas para conferir horários, pré-requisitos e créditos.`
+      )
     )
   );
 
@@ -225,7 +237,13 @@ function renderizarPagina(app) {
       ),
       el('div', { class: `metrica-card${excesso ? ' excesso' : ''}` },
         el('span', { class: 'metrica-rotulo' }, 'Créditos'),
-        el('span', { class: 'metrica-valor' }, `${analise.totais.creditos} / ${limite}`)
+        el('span', { class: 'metrica-valor' }, `${analise.totais.creditos} / ${limite}`),
+        el('div', { class: 'metrica-barra-trilha' },
+          el('div', {
+            class: 'metrica-barra-fill',
+            style: `width: ${Math.min(100, limite > 0 ? Math.round((analise.totais.creditos / limite) * 100) : 0)}%;`
+          })
+        )
       ),
       el('div', { class: 'metrica-card' },
         el('span', { class: 'metrica-rotulo' }, 'Carga horária'),
@@ -631,6 +649,7 @@ function renderizarPagina(app) {
               el('span', { class: `badge ${tipo === 'obrigatoria' ? 'badge-obg' : 'badge-opt'}` },
                 tipo === 'obrigatoria' ? 'Obrigatória' : 'Optativa'
               ),
+              badgeAbrangencia(perfil, modalidade),
               d.origem === 'criada' ? el('span', { class: 'badge badge-criada' }, 'Criada') : null,
               foraPeriodo ? el('span', { class: 'badge badge-aviso' }, 'Outro período') : null,
               !d.turmas?.length ? el('span', { class: 'badge badge-aviso' }, 'Sem horário 2027') : null,

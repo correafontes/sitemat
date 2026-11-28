@@ -8,10 +8,10 @@ Compatível com celulares a partir de **360 px** (sem rolagem horizontal), tecla
 
 ## Páginas do site
 
-- **`index.html` — Montador de grade**: montagem semanal com clique/toque, troca de turma, busca e filtros (*semestre sugerido*, *tipo*, *"só as que posso cursar"*, *"só as que cabem nos horários livres"*), verificação imediata de choques de horário, pré-requisitos, correquisitos, créditos mínimos, matéria já concluída, período de oferta e excesso de créditos; salvar/carregar múltiplas grades e exportar em **PDF (A4 paisagem)**.
-- **`materias.html` — Cadastro de matérias**: criar, editar e excluir disciplinas personalizadas no navegador (`localStorage`), validar códigos repetidos, horários inválidos e ciclos de pré-requisitos, avisar sobre dependentes antes de excluir e exportar as matérias criadas em JSON para incorporação no repositório.
-- **`historico.html` — Histórico e progresso**: marcar disciplinas como *Concluída*, *Cursando* ou *Não feita* (com atalho *"Marcar semestre inteiro"*), registrar horas de ATPA/Atividades Complementares, ver progresso detalhado até a formatura e listar o que fica liberado (inclusive sob suposição de aprovação nas em andamento).
-- **`planejador.html` — Planejador de rotas**: carregar planos prontos (`data/planos.json`), simular a partir do histórico ou de um semestre informado (com lista editável), definir próximo período, limite de créditos, horários indisponíveis e preferências; calcular até 3 rotas via **Web Worker** (heurísticas gulosas + *beam search*), exibir limite inferior teórico e abrir qualquer semestre planejado diretamente no montador.
+- **`index.html` — Montador de grade**: montagem semanal com clique/toque, seletor global entre **Licenciatura**, **Bacharelado** e **Lic + Bach**, troca de turma, busca e filtros (*semestre sugerido*, *tipo*, *"só as que posso cursar"*, *"só as que cabem nos horários livres"*), verificação imediata de choques de horário, pré-requisitos, correquisitos, créditos mínimos, matéria já concluída, período de oferta e excesso de créditos; salvar/carregar múltiplas grades e exportar em **PDF (A4 paisagem)**.
+- **`materias.html` — Cadastro de matérias**: criar, editar e excluir disciplinas personalizadas no navegador (`localStorage`), enquadrando-as na Licenciatura e/ou no Bacharelado, validar códigos repetidos, horários inválidos e ciclos de pré-requisitos, avisar sobre dependentes antes de excluir e exportar as matérias criadas em JSON para incorporação no repositório.
+- **`historico.html` — Histórico e progresso**: marcar disciplinas como *Concluída*, *Cursando* ou *Não feita* (com atalho *"Marcar semestre inteiro"*), registrar horas de ATPA/Atividades Complementares, acompanhar o progresso da **Licenciatura** (`201 cr`), do **Bacharelado** (`174 cr`, sem estágio) ou o painel combinado **Lic + Bach** (`249 cr` únicos) e listar o que fica liberado.
+- **`planejador.html` — Planejador de rotas**: carregar planos prontos de 1 ou 2 modalidades (`data/planos.json`), planejar **Só Licenciatura**, **Só Bacharelado**, ou os **3 caminhos possíveis para fazer as duas modalidades** (**Lic → Bach**, **Bach → Lic**, **Misto** em paralelo e **Comparar os 3 caminhos** lado a lado); calcular rotas via **Web Worker**, exibir limite inferior teórico, marcos de formatura e abrir qualquer semestre planejado diretamente no montador.
 
 ---
 
@@ -21,7 +21,7 @@ Em vez de dados fictícios, o diretório `data/` foi preenchido com os documento
 
 - **`data/curso.json`** — Instituição, campus, turno, habilitações (`licenciatura` e `bacharelado`), requisitos para formatura e referências da minuta.
 - **`data/disciplinas.json`** — 84 disciplinas do Currículo 2023 do IGCE/Unesp Rio Claro, com pré-requisitos, correquisitos, créditos mínimos e turmas/horários da Minuta de Horários 2027 (atualizada em 18/11/2026).
-- **`data/planos.json`** — Três modelos prontos (*Grade sugerida do curso*, *Formar mais rápido* e *Carga reduzida para quem trabalha*), que se adaptam ao histórico do aluno ao carregar.
+- **`data/planos.json`** — Modelos prontos para uma modalidade (*Grade sugerida do curso*, *Formar mais rápido* e *Carga reduzida*) e para duas modalidades (*Dupla: Licenciatura -> Bacharelado*, *Dupla: Bacharelado -> Licenciatura* e *Dupla: Caminho misto*), que se adaptam ao histórico marcado ao carregar.
 
 > **Nota:** `data/curso.json` está configurado com `"dadosExemplo": false`. Caso deseje testar outro curso com conjunto fictício, ative `"dadosExemplo": true` para exibir o aviso de dados de exemplo no topo das páginas.
 
@@ -36,6 +36,7 @@ Em vez de dados fictícios, o diretório `data/` foi preenchido com os documento
 7. **Sem TCC obrigatório e ATPA/AC de 210h**: ambas as modalidades têm `"trabalhoConclusao": false` e `210` horas de atividades complementares/ATPA; a Licenciatura totaliza `193` créditos obrigatórios (`166` regulares + `27` de estágio em 4 disciplinas) + `8` de optativas, e o Bacharelado totaliza `166` créditos obrigatórios + `8` de optativas.
 8. **Horários futuros**: o planejador e o montador assumem que as turmas e períodos de oferta publicados na minuta atual se repetem nos próximos semestres, exibindo esse aviso na tela.
 9. **Otimização e rótulo de otimalidade**: o planejador calcula um limite inferior teórico (`max(maior cadeia pré-requisito/oferta, créditos restantes ÷ limite)`) e só exibe o selo **"Ótima"** quando uma rota atinge esse limite ou quando a busca foi exaustiva sem omissão de optativas; nos demais casos, exibe **"Melhor encontrada"**.
+10. **Caminhos para fazer as duas modalidades (PPP 2023, p. 65)**: como `28` disciplinas (`118 cr`) são comuns, quem conclui uma habilitação precisa apenas das específicas da outra (`Lic → Bach`: +`48 cr` em ~`3–4` semestres; `Bach → Lic`: +`75 cr` incluindo a cadeia de 4 estágios; `Misto`: cursa ambas em paralelo desde o início). O planejador modela os três caminhos com prazo expandido de planejamento (`16` semestres) e sinaliza quando uma rota ultrapassa os `12` semestres regulamentares de uma graduação simples.
 
 ---
 
@@ -57,7 +58,7 @@ http://localhost:8000/index.html
 
 ## Como rodar os testes automatizados
 
-Os testes das regras de horário, pré-requisitos, ciclos, validação, backup, dados oficiais, rotas e geração de PDF rodam com Node.js nativo (v20+ recomendada; testado em Node v22):
+Os testes das regras de horário, pré-requisitos, ciclos, validação, backup, dados oficiais, Bacharelado e dupla modalidade (`tests/dupla-modalidade.test.js`), rotas e geração de PDF rodam com Node.js nativo (v20+ recomendada; testado em Node v22):
 
 ```bash
 node --test

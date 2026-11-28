@@ -4,23 +4,50 @@
     {
       "id": "sugerida",
       "nome": "Grade sugerida do curso",
-      "descricao": "Segue a ordem de semestres do PPP. Matérias que você já fez saem do caminho, as atrasadas entram primeiro e o restante avança na ordem sugerida.",
+      "descricao": "Segue a ordem de semestres do PPP na modalidade ativa. Matérias que você já fez saem do caminho e as atrasadas entram primeiro.",
       "estrategia": "sugerida",
+      "modalidadeAlvo": "atual",
       "opcoes": { "maxCreditos": "limite" }
     },
     {
       "id": "rapido",
       "nome": "Formar mais rápido",
-      "descricao": "Procura o menor número de semestres possível, usando o limite de créditos do curso.",
+      "descricao": "Procura o menor número de semestres possível na modalidade ativa, usando o limite de créditos do curso.",
       "estrategia": "minimizarSemestres",
+      "modalidadeAlvo": "atual",
       "opcoes": { "maxCreditos": "limite" }
     },
     {
       "id": "reduzida",
       "nome": "Carga reduzida (para quem trabalha)",
-      "descricao": "Limita a 16 créditos por semestre e procura o menor número de semestres dentro desse limite. Você pode ajustar o máximo e os horários indisponíveis depois de carregar.",
+      "descricao": "Limita a 16 créditos por semestre e procura o menor número de semestres dentro desse limite.",
       "estrategia": "minimizarSemestres",
+      "modalidadeAlvo": "atual",
       "opcoes": { "maxCreditos": 16 }
+    },
+    {
+      "id": "dupla-lic-bach",
+      "nome": "Dupla: Licenciatura -> Bacharelado",
+      "descricao": "Conclui a Licenciatura primeiro no menor tempo e depois complementa apenas as disciplinas exclusivas do Bacharelado.",
+      "estrategia": "minimizarSemestres",
+      "modalidadeAlvo": "lic-bach",
+      "opcoes": { "maxCreditos": "limite" }
+    },
+    {
+      "id": "dupla-bach-lic",
+      "nome": "Dupla: Bacharelado -> Licenciatura",
+      "descricao": "Conclui o Bacharelado primeiro no menor tempo e em seguida cursa as matérias pedagógicas e estágios da Licenciatura.",
+      "estrategia": "minimizarSemestres",
+      "modalidadeAlvo": "bach-lic",
+      "opcoes": { "maxCreditos": "limite" }
+    },
+    {
+      "id": "dupla-misto",
+      "nome": "Dupla: Caminho misto (Lic + Bach)",
+      "descricao": "Combina disciplinas das duas modalidades em paralelo para minimizar o total de semestres até ter ambos os títulos.",
+      "estrategia": "minimizarSemestres",
+      "modalidadeAlvo": "misto",
+      "opcoes": { "maxCreditos": "limite" }
     }
   ]
 }

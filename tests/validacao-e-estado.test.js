@@ -193,5 +193,12 @@ describe('Estado local, backup JSON e integridade de referências', () => {
     const futuro = migrar({ versao: VERSAO_ESTADO + 5 });
     assert.equal(futuro.ok, false);
     assert.ok(futuro.erro.includes('versão'));
+
+    const comAmbas = estadoInicial();
+    comAmbas.aluno.modalidade = 'ambas';
+    const bkpAmbas = criarBackup(comAmbas, { nome: 'Matemática', modalidades: [{ id: 'licenciatura' }, { id: 'bacharelado' }] });
+    const lidoAmbas = lerBackup(JSON.stringify(bkpAmbas), ctx);
+    assert.equal(lidoAmbas.ok, true);
+    assert.equal(lidoAmbas.estado.aluno.modalidade, 'ambas');
   });
 });

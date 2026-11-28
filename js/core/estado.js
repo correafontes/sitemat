@@ -75,7 +75,10 @@ export function higienizarEstado(bruto, ctx, estrito) {
   // Aluno
   const a = bruto.aluno ?? {};
   if (a.modalidade != null) {
-    if (typeof a.modalidade === 'string' && ctx.modalidades.includes(a.modalidade)) estado.aluno.modalidade = a.modalidade;
+    const modPermitida = typeof a.modalidade === 'string' && (
+      ctx.modalidades.includes(a.modalidade) || (a.modalidade === 'ambas' && ctx.modalidades.length >= 2)
+    );
+    if (modPermitida) estado.aluno.modalidade = a.modalidade;
     else erros.push('Modalidade desconhecida.');
   }
   if (a.limiteCreditos != null) {

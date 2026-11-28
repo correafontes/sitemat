@@ -2,6 +2,7 @@
 // Sem dependência de DOM.
 
 export const PERIODOS = ['1', '2', 'ambos'];
+export const MODALIDADE_AMBAS = 'ambas';
 
 /**
  * @param {Array} oficiais disciplinas de data/disciplinas.json
@@ -35,9 +36,45 @@ export function montarCatalogo(oficiais, criadas = []) {
   return { disciplinas, indice: indiceExato, ignoradas };
 }
 
-/** Perfil da disciplina numa modalidade: { tipo, semestreSugerido } ou null se não se aplica. */
+/** Perfil da disciplina numa modalidade: { tipo, semestreSugerido, abrangencia? } ou null se não se aplica. */
 export function perfilDe(disc, modalidade) {
   if (!disc || !modalidade) return null;
+  if (modalidade === MODALIDADE_AMBAS) {
+    const pLic = disc.perfis?.licenciatura ?? null;
+    const pBach = disc.perfis?.bacharelado ?? null;
+    if (!pLic && !pBach) return null;
+    if (pLic?.tipo === 'obrigatoria' && pBach?.tipo === 'obrigatoria') {
+      const sLic = pLic.semestreSugerido ?? 99;
+      const sBach = pBach.semestreSugerido ?? 99;
+      const minS = Math.min(sLic, sBach);
+      return {
+        tipo: 'obrigatoria',
+        semestreSugerido: minS < 99 ? minS : null,
+        abrangencia: 'comum'
+      };
+    }
+    if (pLic?.tipo === 'obrigatoria') {
+      return {
+        tipo: 'obrigatoria',
+        semestreSugerido: pLic.semestreSugerido ?? null,
+        abrangencia: 'licenciatura'
+      };
+    }
+    if (pBach?.tipo === 'obrigatoria') {
+      return {
+        tipo: 'obrigatoria',
+        semestreSugerido: pBach.semestreSugerido ?? null,
+        abrangencia: 'bacharelado'
+      };
+    }
+    if (pLic?.tipo === 'optativa') {
+      return { tipo: 'optativa', semestreSugerido: null, abrangencia: 'optativa-comum' };
+    }
+    if (pBach?.tipo === 'optativa') {
+      return { tipo: 'optativa', semestreSugerido: null, abrangencia: 'optativa-bach' };
+    }
+    return null;
+  }
   const p = disc.perfis?.[modalidade];
   return p ?? null;
 }

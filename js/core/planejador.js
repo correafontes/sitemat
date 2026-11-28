@@ -1404,3 +1404,491 @@ function semRotaNoPrazo(P, lb) {
     impacto: 0
   };
 }
+
+/* ------------------------------------------------------------------ */
+/* Dupla modalidade (Lic -> Bach, Bach -> Lic, Misto e Comparação)      */
+/* ------------------------------------------------------------------ */
+
+export const CAMINHOS_DUPLOS = ['lic-bach', 'bach-lic', 'misto'];
+
+/**
+ * Gera cópias das disciplinas com perfil sintético `misto` que exige a união das
+ * obrigatórias da Licenciatura e do Bacharelado mais as optativas do rol da Licenciatura.
+ */
+export function criarDisciplinasMisto(disciplinas) {
+  return disciplinas.map((d) => {
+    const pLic = d.perfis?.licenciatura ?? null;
+    const pBach = d.perfis?.bacharelado ?? null;
+    let pMisto = null;
+    if (pLic?.tipo === 'obrigatoria' || pBach?.tipo === 'obrigatoria') {
+      const s = Math.min(pLic?.semestreSugerido ?? 99, pBach?.semestreSugerido ?? 99);
+      pMisto = { tipo: 'obrigatoria', semestreSugerido: s < 99 ? s : null };
+    } else if (pLic?.tipo === 'optativa') {
+      pMisto = { tipo: 'optativa', semestreSugerido: null };
+    }
+    return { ...d, perfis: { ...(d.perfis ?? {}), misto: pMisto } };
+  });
+}
+
+function modalidadeCumprida(disciplinas, indice, modalidade, modInfo, feitas) {
+  let opt = 0;
+  for (const d of disciplinas) {
+    const p = perfilDe(d, modalidade);
+    if (!p) continue;
+    if (p.tipo === 'obrigatoria' && !feitas.has(d.id)) return false;
+  }
+  for (const id of feitas) {
+    const d = indice.get(id);
+    if (d && perfilDe(d, modalidade)?.tipo === 'optativa') opt += d.creditos;
+  }
+  return opt >= (modInfo?.creditosOptativas ?? 0);
+}
+
+/**
+ * Calcula em qual etapa (0 = já concluída inicialmente, 1..N = semestre da rota, null = incompleta)
+ * os requisitos de disciplinas da Licenciatura e do Bacharelado são atingidos.
+ */
+export function calcularMarcosDupla(disciplinas, modalidadeInfos, concluidasIniciais, rota) {
+  const indice = new Map(disciplinas.map((d) => [d.id, d]));
+  const feitas = new Set(concluidasIniciais ?? []);
+  const modLic = modalidadeInfos?.licenciatura ?? null;
+  const modBach = modalidadeInfos?.bacharelado ?? null;
+
+  let marcoLicenciatura = modalidadeCumprida(disciplinas, indice, 'licenciatura', modLic, feitas) ? 0 : null;
+  let marcoBacharelado = modalidadeCumprida(disciplinas, indice, 'bacharelado', modBach, feitas) ? 0 : null;
+
+  for (const sem of rota?.semestres ?? []) {
+    for (const item of sem.disciplinas ?? []) feitas.add(item.id);
+    if (marcoLicenciatura === null && modalidadeCumprida(disciplinas, indice, 'licenciatura', modLic, feitas)) {
+      marcoLicenciatura = sem.indice;
+    }
+    if (marcoBacharelado === null && modalidadeCumprida(disciplinas, indice, 'bacharelado', modBach, feitas)) {
+      marcoBacharelado = sem.indice;
+    }
+  }
+  return { marcoLicenciatura, marcoBacharelado };
+}
+
+/**
+ * Valida uma rota de dupla modalidade contra Licenciatura, Bacharelado e regras de fase.
+ */
+export function validarRotaDupla(params, rota) {
+  const {
+    disciplinas,
+    modalidadeInfos = {},
+    periodoInicial = '1',
+    maxCreditos,
+    indisponibilidades = [],
+    permitirSemHorario = true
+  } = params;
+  const violacoes = [];
+  if (!rota || !Array.isArray(rota.semestres)) {
+    return ['Rota inválida.'];
+  }
+
+  // Continuidade dos índices e períodos, e unicidade global.
+  const vistas = new Set();
+  rota.semestres.forEach((sem, k) => {
+    const t = k + 1;
+    if (sem.indice !== t) violacoes.push(`Semestre ${t}: índice inconsistente (${sem.indice}).`);
+    const pEsp = periodoDoSemestre(periodoInicial, t);
+    if (sem.periodo !== pEsp) violacoes.push(`Semestre ${t}: período esperado ${pEsp}, obteve ${sem.periodo}.`);
+    for (const { id } of sem.disciplinas ?? []) {
+      if (vistas.has(id)) violacoes.push(`Semestre ${t}: ${id} repetida na rota.`);
+      vistas.add(id);
+    }
+  });
+
+  const modLic = modalidadeInfos.licenciatura;
+  const modBach = modalidadeInfos.bacharelado;
+  const vLic = validarRota({
+    disciplinas,
+    modalidade: 'licenciatura',
+    modalidadeInfo: modLic,
+    concluidas: params.concluidas,
+    cursando: params.cursando,
+    periodoInicial,
+    maxCreditos,
+    indisponibilidades,
+    permitirSemHorario
+  }, rota);
+  for (const v of vLic) violacoes.push(`[Licenciatura] ${v}`);
+
+  const vBach = validarRota({
+    disciplinas,
+    modalidade: 'bacharelado',
+    modalidadeInfo: modBach,
+    concluidas: params.concluidas,
+    cursando: params.cursando,
+    periodoInicial,
+    maxCreditos,
+    indisponibilidades,
+    permitirSemHorario
+  }, rota);
+  for (const v of vBach) violacoes.push(`[Bacharelado] ${v}`);
+
+  if ((rota.caminho === 'lic-bach' || rota.caminho === 'bach-lic') && rota.fase1Semestres > 0) {
+    const primeiraMod = rota.caminho === 'lic-bach' ? 'licenciatura' : 'bacharelado';
+    const modInfo1 = primeiraMod === 'licenciatura' ? modLic : modBach;
+    const rotaFase1 = { ...rota, semestres: rota.semestres.slice(0, rota.fase1Semestres) };
+    const vF1 = validarRota({
+      disciplinas,
+      modalidade: primeiraMod,
+      modalidadeInfo: modInfo1,
+      concluidas: params.concluidas,
+      cursando: params.cursando,
+      periodoInicial,
+      maxCreditos,
+      indisponibilidades,
+      permitirSemHorario
+    }, rotaFase1);
+    for (const v of vF1) violacoes.push(`[Fase 1 - ${primeiraMod}] ${v}`);
+  }
+
+  return violacoes;
+}
+
+function executarCaminhoSequencial(params, caminho, progresso) {
+  const {
+    disciplinas,
+    indice,
+    modalidadeInfos,
+    periodoInicial = '1',
+    maxCreditos,
+    indisponibilidades = [],
+    querLogo = [],
+    adiar = [],
+    permitirSemHorario = true,
+    maxSemestres = 16,
+    prazoRegulamentar = 12,
+    busca
+  } = params;
+
+  const primeiraMod = caminho === 'lic-bach' ? 'licenciatura' : 'bacharelado';
+  const segundaMod = caminho === 'lic-bach' ? 'bacharelado' : 'licenciatura';
+  const nomeMod1 = primeiraMod === 'licenciatura' ? 'Licenciatura' : 'Bacharelado';
+  const nomeMod2 = segundaMod === 'licenciatura' ? 'Licenciatura' : 'Bacharelado';
+  const rotuloCaminho = caminho === 'lic-bach' ? 'Licenciatura → Bacharelado' : 'Bacharelado → Licenciatura';
+
+  const concluidasBase = new Set(params.concluidas ?? []);
+  const cursandoBase = new Set(params.cursando ?? []);
+  const suposicaoCursando = [...cursandoBase].filter((id) => indice.has(id) && !concluidasBase.has(id));
+  const feitasInicio = new Set([...concluidasBase, ...suposicaoCursando]);
+
+  progresso({ fase: caminho, etapa: 1 });
+  const buscaFase1 = busca?.tempoMs != null ? { ...busca, tempoMs: Math.max(400, Math.round(busca.tempoMs * 0.55)) } : busca;
+  const r1 = planejar({
+    disciplinas,
+    indice,
+    modalidade: primeiraMod,
+    modalidadeInfo: modalidadeInfos[primeiraMod],
+    concluidas: concluidasBase,
+    cursando: cursandoBase,
+    periodoInicial,
+    maxCreditos,
+    indisponibilidades,
+    querLogo,
+    adiar,
+    permitirSemHorario,
+    estrategia: 'minimizarSemestres',
+    maxSemestres: Math.min(maxSemestres, 12),
+    busca: buscaFase1
+  });
+
+  if (r1.bloqueios.length > 0 && !r1.semAcao && r1.rotas.length === 0) {
+    return {
+      caminho,
+      rotulo: rotuloCaminho,
+      rotas: [],
+      limiteInferior: r1.limiteInferior,
+      exaustiva: false,
+      bloqueios: r1.bloqueios,
+      suposicaoCursando,
+      semAcao: false
+    };
+  }
+
+  const base1 = r1.semAcao
+    ? { semestres: [], status: 'otima', observacoes: [`${nomeMod1} já concluída anteriormente.`] }
+    : r1.rotas[0];
+
+  const semestres1 = (base1?.semestres ?? []).map((s, idx) => ({
+    ...s,
+    indice: idx + 1,
+    fase: 1,
+    faseRotulo: `Fase 1 (${nomeMod1})`
+  }));
+  const n1 = semestres1.length;
+  const feitasApos1 = new Set(feitasInicio);
+  for (const s of semestres1) {
+    for (const item of s.disciplinas) feitasApos1.add(item.id);
+  }
+
+  progresso({ fase: caminho, etapa: 2 });
+  const periodoFase2 = periodoDoSemestre(periodoInicial, n1 + 1);
+  const maxRestante = Math.max(1, maxSemestres - n1);
+  const buscaFase2 = busca?.tempoMs != null ? { ...busca, tempoMs: Math.max(400, Math.round(busca.tempoMs * 0.45)) } : busca;
+  const r2 = planejar({
+    disciplinas,
+    indice,
+    modalidade: segundaMod,
+    modalidadeInfo: modalidadeInfos[segundaMod],
+    concluidas: feitasApos1,
+    cursando: new Set(),
+    periodoInicial: periodoFase2,
+    maxCreditos,
+    indisponibilidades,
+    querLogo,
+    adiar,
+    permitirSemHorario,
+    estrategia: 'minimizarSemestres',
+    maxSemestres: maxRestante,
+    busca: buscaFase2
+  });
+
+  if (r2.bloqueios.length > 0 && !r2.semAcao && r2.rotas.length === 0) {
+    return {
+      caminho,
+      rotulo: rotuloCaminho,
+      rotas: [],
+      limiteInferior: n1 + (r2.limiteInferior ?? 0),
+      exaustiva: false,
+      bloqueios: r2.bloqueios,
+      suposicaoCursando,
+      semAcao: false
+    };
+  }
+
+  if (r1.semAcao && r2.semAcao) {
+    return {
+      caminho,
+      rotulo: rotuloCaminho,
+      rotas: [],
+      limiteInferior: 0,
+      exaustiva: true,
+      bloqueios: [],
+      suposicaoCursando,
+      semAcao: true
+    };
+  }
+
+  const opcoesFase2 = r2.semAcao
+    ? [{ semestres: [], status: 'otima', observacoes: [`${nomeMod2} já integralizada ao final da Fase 1.`], tipo: 'rapida' }]
+    : [r2.rotas[0]];
+
+  const rotasMontadas = [];
+  for (const f2 of opcoesFase2) {
+    const semestres2 = (f2?.semestres ?? []).map((s, idx) => ({
+      ...s,
+      indice: n1 + idx + 1,
+      fase: 2,
+      faseRotulo: `Fase 2 (complementação ${nomeMod2})`
+    }));
+    const todosSemestres = [...semestres1, ...semestres2];
+    const n2 = semestres2.length;
+    const creditosPorSemestre = todosSemestres.map((s) => s.creditos);
+    const pico = Math.max(0, ...creditosPorSemestre);
+    const chave = todosSemestres.map((s) => s.disciplinas.map((d) => `${d.id}:${d.turmaId ?? ''}`).join(',')).join('|');
+    const obs = [...new Set([...(base1?.observacoes ?? []), ...(f2?.observacoes ?? [])])];
+
+    const otimo1 = r1.semAcao || base1?.status === 'otima';
+    const otimo2 = r2.semAcao || f2?.status === 'otima';
+    const rota = {
+      caminho,
+      rotulo: rotuloCaminho,
+      tipo: caminho,
+      status: otimo1 && otimo2 ? 'otima' : 'melhor-encontrada',
+      primeiraModalidade: primeiraMod,
+      segundaModalidade: segundaMod,
+      fase1Semestres: n1,
+      fase2Semestres: n2,
+      nSemestres: todosSemestres.length,
+      semestres: todosSemestres,
+      creditosPorSemestre,
+      pico,
+      chave,
+      observacoes: obs,
+      acimaDoPrazo: todosSemestres.length > prazoRegulamentar
+    };
+    rota.marcos = calcularMarcosDupla(disciplinas, modalidadeInfos, feitasInicio, rota);
+    if (validarRotaDupla(params, rota).length === 0) {
+      rotasMontadas.push(rota);
+    }
+  }
+
+  const lbSequencial = n1 + (r2.semAcao ? 0 : (r2.limiteInferior ?? 0));
+  return {
+    caminho,
+    rotulo: rotuloCaminho,
+    rotas: rotasMontadas,
+    limiteInferior: lbSequencial,
+    exaustiva: Boolean((r1.semAcao || r1.exaustiva) && (r2.semAcao || r2.exaustiva)),
+    bloqueios: rotasMontadas.length === 0 ? [semRotaNoPrazo({ maxSemestres }, lbSequencial)] : [],
+    suposicaoCursando,
+    semAcao: false
+  };
+}
+
+function executarCaminhoMisto(params, progresso) {
+  const {
+    disciplinas,
+    indice,
+    modalidadeInfos,
+    periodoInicial = '1',
+    maxCreditos,
+    indisponibilidades = [],
+    querLogo = [],
+    adiar = [],
+    permitirSemHorario = true,
+    maxSemestres = 16,
+    prazoRegulamentar = 12,
+    estrategia = 'minimizarSemestres',
+    busca
+  } = params;
+
+  const concluidasBase = new Set(params.concluidas ?? []);
+  const cursandoBase = new Set(params.cursando ?? []);
+  const feitasInicio = new Set([
+    ...concluidasBase,
+    ...[...cursandoBase].filter((id) => indice.has(id) && !concluidasBase.has(id))
+  ]);
+
+  progresso({ fase: 'misto' });
+  const discMisto = criarDisciplinasMisto(disciplinas);
+  const idxMisto = new Map(discMisto.map((d) => [d.id, d]));
+  const optMisto = modalidadeInfos?.licenciatura?.creditosOptativas ?? 0;
+
+  const res = planejar({
+    disciplinas: discMisto,
+    indice: idxMisto,
+    modalidade: 'misto',
+    modalidadeInfo: { creditosOptativas: optMisto },
+    concluidas: concluidasBase,
+    cursando: cursandoBase,
+    periodoInicial,
+    maxCreditos,
+    indisponibilidades,
+    querLogo,
+    adiar,
+    permitirSemHorario,
+    estrategia,
+    maxSemestres,
+    busca
+  }, (info) => progresso({ fase: 'misto', subfase: info?.fase }));
+
+  if (res.semAcao) {
+    return {
+      caminho: 'misto',
+      rotulo: 'Misto (Licenciatura + Bacharelado)',
+      rotas: [],
+      limiteInferior: 0,
+      limiteInferiorDetalhes: res.limiteInferiorDetalhes,
+      exaustiva: true,
+      bloqueios: [],
+      suposicaoCursando: res.suposicaoCursando,
+      semAcao: true
+    };
+  }
+
+  const rotasValidas = [];
+  for (const r of res.rotas) {
+    const rotuloVariante = r.tipo === 'rapida'
+      ? 'Misto — Mais rápida'
+      : r.tipo === 'leve'
+        ? 'Misto — Carga mais leve'
+        : 'Misto — Próxima da sugerida';
+    const rota = {
+      ...r,
+      caminho: 'misto',
+      rotulo: rotuloVariante,
+      fase1Semestres: 0,
+      fase2Semestres: 0,
+      primeiraModalidade: null,
+      segundaModalidade: null,
+      semestres: r.semestres.map((s) => ({ ...s, fase: 0, faseRotulo: 'Misto (Lic + Bach)' })),
+      acimaDoPrazo: r.nSemestres > prazoRegulamentar
+    };
+    rota.marcos = calcularMarcosDupla(disciplinas, modalidadeInfos, feitasInicio, rota);
+    const paramsVal = r.tipo === 'leve' && r.maxCreditosUsado != null
+      ? { ...params, maxCreditos: r.maxCreditosUsado }
+      : params;
+    if (validarRotaDupla(paramsVal, rota).length === 0) {
+      rotasValidas.push(rota);
+    }
+  }
+
+  return {
+    caminho: 'misto',
+    rotulo: 'Misto (Licenciatura + Bacharelado)',
+    rotas: rotasValidas,
+    limiteInferior: res.limiteInferior,
+    limiteInferiorDetalhes: res.limiteInferiorDetalhes,
+    exaustiva: res.exaustiva,
+    bloqueios: rotasValidas.length === 0 ? res.bloqueios : [],
+    suposicaoCursando: res.suposicaoCursando,
+    semAcao: false
+  };
+}
+
+/**
+ * Planeja caminhos para concluir as duas modalidades (Lic -> Bach, Bach -> Lic, Misto ou Comparação).
+ */
+export function planejarDuplaModalidade(params, progresso = () => {}) {
+  const {
+    disciplinas,
+    caminho = 'comparar',
+    busca
+  } = params;
+  const indice = params.indice ?? new Map(disciplinas.map((d) => [d.id, d]));
+  const completos = { ...params, indice };
+
+  if (caminho === 'lic-bach' || caminho === 'bach-lic') {
+    return { comparacao: false, ...executarCaminhoSequencial(completos, caminho, progresso) };
+  }
+  if (caminho === 'misto') {
+    return { comparacao: false, ...executarCaminhoMisto(completos, progresso) };
+  }
+
+  // Modo comparar: calcula Lic->Bach, Bach->Lic e Misto lado a lado.
+  const tempoTotal = busca?.tempoMs ?? null;
+  const orcamentoSeq = tempoTotal != null ? Math.max(800, Math.round(tempoTotal * 0.28)) : null;
+  const orcamentoMisto = tempoTotal != null ? Math.max(1000, Math.round(tempoTotal * 0.44)) : null;
+
+  const buscaSeq = orcamentoSeq != null ? { ...(busca ?? {}), tempoMs: orcamentoSeq } : busca;
+  const buscaMisto = orcamentoMisto != null ? { ...(busca ?? {}), tempoMs: orcamentoMisto } : busca;
+
+  const resLicBach = executarCaminhoSequencial({ ...completos, busca: buscaSeq }, 'lic-bach', progresso);
+  const resBachLic = executarCaminhoSequencial({ ...completos, busca: buscaSeq }, 'bach-lic', progresso);
+  const resMisto = executarCaminhoMisto({ ...completos, busca: buscaMisto, estrategia: 'minimizarSemestres' }, progresso);
+
+  const caminhos = {
+    'lic-bach': resLicBach,
+    'bach-lic': resBachLic,
+    misto: resMisto
+  };
+
+  const rotas = [];
+  if (resLicBach.rotas[0]) rotas.push(resLicBach.rotas[0]);
+  if (resBachLic.rotas[0]) rotas.push(resBachLic.rotas[0]);
+  if (resMisto.rotas[0]) rotas.push({ ...resMisto.rotas[0], rotulo: 'Misto (Lic + Bach juntas)' });
+
+  const todosSemAcao = resLicBach.semAcao && resBachLic.semAcao && resMisto.semAcao;
+  const bloqueios = rotas.length === 0
+    ? [...resLicBach.bloqueios, ...resBachLic.bloqueios, ...resMisto.bloqueios].slice(0, 6)
+    : [];
+
+  const suposicaoCursando = resLicBach.suposicaoCursando ?? resMisto.suposicaoCursando ?? [];
+
+  return {
+    comparacao: true,
+    caminho: 'comparar',
+    caminhos,
+    rotas,
+    limiteInferior: resMisto.limiteInferior,
+    limiteInferiorDetalhes: resMisto.limiteInferiorDetalhes,
+    exaustiva: Boolean(resLicBach.exaustiva && resBachLic.exaustiva && resMisto.exaustiva),
+    bloqueios,
+    suposicaoCursando,
+    semAcao: todosSemAcao
+  };
+}

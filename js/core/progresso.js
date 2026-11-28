@@ -134,4 +134,94 @@ export function agruparPorSemestre(disciplinas, modalidade) {
   return grupos;
 }
 
+/**
+ * Progresso combinado considerando ambas as modalidades (Licenciatura + Bacharelado).
+ * Reutiliza calcularProgresso para cada habilitação e agrega os blocos sem dupla contagem.
+ */
+export function calcularProgressoDuplo({ disciplinas, indice, modalidadesPorId, historico, atividadesHoras = 0 }) {
+  const modLic = modalidadesPorId?.licenciatura || null;
+  const modBach = modalidadesPorId?.bacharelado || null;
+  const licenciatura = calcularProgresso({
+    disciplinas,
+    indice,
+    modalidade: 'licenciatura',
+    modalidadeInfo: modLic,
+    historico,
+    atividadesHoras
+  });
+  const bacharelado = calcularProgresso({
+    disciplinas,
+    indice,
+    modalidade: 'bacharelado',
+    modalidadeInfo: modBach,
+    historico,
+    atividadesHoras
+  });
+
+  const { concluidas, cursando } = conjuntosDoHistorico(historico, indice);
+  const novoBloco = (rotulo) => ({ rotulo, total: 0, concluidos: 0, cursando: 0, restantes: [] });
+  const comuns = novoBloco('Núcleo comum (ambas)');
+  const soLicenciatura = novoBloco('Específicas da Licenciatura (sem estágio)');
+  const estagio = novoBloco('Estágio supervisionado (Licenciatura)');
+  const soBacharelado = novoBloco('Específicas do Bacharelado');
+
+  let optLicFeitos = 0;
+  let optLicCursando = 0;
+
+  for (const d of disciplinas) {
+    const pLic = perfilDe(d, 'licenciatura');
+    const pBach = perfilDe(d, 'bacharelado');
+    const obgLic = pLic?.tipo === 'obrigatoria';
+    const obgBach = pBach?.tipo === 'obrigatoria';
+
+    let alvo = null;
+    if (obgLic && obgBach) alvo = comuns;
+    else if (obgLic) alvo = d.categoria === 'estagio' ? estagio : soLicenciatura;
+    else if (obgBach) alvo = soBacharelado;
+
+    if (alvo) {
+      alvo.total += d.creditos;
+      if (concluidas.has(d.id)) alvo.concluidos += d.creditos;
+      else if (cursando.has(d.id)) alvo.cursando += d.creditos;
+      else alvo.restantes.push(d.id);
+    } else if (pLic?.tipo === 'optativa') {
+      if (concluidas.has(d.id)) optLicFeitos += d.creditos;
+      else if (cursando.has(d.id)) optLicCursando += d.creditos;
+    }
+  }
+
+  const optNecessarios = Math.max(modLic?.creditosOptativas ?? 0, modBach?.creditosOptativas ?? 0);
+  const optativasLic = {
+    rotulo: 'Optativas válidas para ambas (rol da Licenciatura)',
+    total: optNecessarios,
+    concluidos: Math.min(optLicFeitos, optNecessarios),
+    excedente: Math.max(0, optLicFeitos - optNecessarios),
+    cursando: Math.min(optLicCursando, Math.max(0, optNecessarios - optLicFeitos)),
+    restantes: []
+  };
+
+  const blocos = [comuns, soLicenciatura, estagio, soBacharelado, optativasLic];
+  const totalCreditos = blocos.reduce((s, b) => s + b.total, 0);
+  const creditosConcluidos = blocos.reduce((s, b) => s + b.concluidos, 0);
+  const creditosEmAndamento = blocos.reduce((s, b) => s + b.cursando, 0);
+  const creditosFaltantes = Math.max(0, totalCreditos - creditosConcluidos);
+
+  return {
+    licenciatura,
+    bacharelado,
+    comuns,
+    soLicenciatura,
+    estagio,
+    soBacharelado,
+    optativasLic,
+    totalCreditos,
+    creditosConcluidos,
+    creditosEmAndamento,
+    creditosFaltantes,
+    percentual: totalCreditos > 0 ? Math.round((creditosConcluidos / totalCreditos) * 1000) / 10 : 0,
+    licenciaturaConcluida: licenciatura.creditosFaltantes === 0,
+    bachareladoConcluido: bacharelado.creditosFaltantes === 0
+  };
+}
+
 export { mapaDependentes };

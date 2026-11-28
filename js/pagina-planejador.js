@@ -1,14 +1,40 @@
 import { el, limpar, normalizarBusca } from './dom.js';
 import { iniciarAplicacao } from './app.js';
 import { DIAS, NOMES_DIA, ABREV_DIA, horaValida, paraMinutos } from './core/tempo.js';
-import { perfilDe, rotuloOferta } from './core/catalogo.js';
+import { MODALIDADE_AMBAS, perfilDe, rotuloOferta } from './core/catalogo.js';
 import { turmaPorId, descreverTurma } from './core/regras.js';
 import { conjuntosDoHistorico, obrigatoriasDosSemestresAnteriores } from './core/progresso.js';
-import { BUSCA_PADRAO, planejar } from './core/planejador.js';
+import { BUSCA_PADRAO, planejar, planejarDuplaModalidade } from './core/planejador.js';
+
+const OBJETIVOS = [
+  { id: 'licenciatura', titulo: 'Só Licenciatura', desc: 'Menor tempo ou ordem sugerida para concluir a Licenciatura.' },
+  { id: 'bacharelado', titulo: 'Só Bacharelado', desc: 'Sem estágios; exige matérias puras e aplicadas do Bacharelado.' },
+  { id: 'lic-bach', titulo: 'Lic → Bach', desc: 'Conclui Licenciatura primeiro e depois complementa o Bacharelado.' },
+  { id: 'bach-lic', titulo: 'Bach → Lic', desc: 'Conclui Bacharelado primeiro e depois complementa a Licenciatura.' },
+  { id: 'misto', titulo: 'Misto (Lic + Bach)', desc: 'Cursa disciplinas das duas habilitações juntas desde o início.' },
+  { id: 'comparar', titulo: 'Comparar os 3 caminhos', desc: 'Compara Lic → Bach, Bach → Lic e Misto lado a lado.' }
+];
+
+function objetivoPadraoParaModalidade(mod) {
+  if (mod === 'bacharelado') return 'bacharelado';
+  if (mod === MODALIDADE_AMBAS) return 'comparar';
+  return 'licenciatura';
+}
+
+function eObjetivoDuplo(objetivo) {
+  return ['lic-bach', 'bach-lic', 'misto', 'comparar'].includes(objetivo);
+}
+
+function modalidadePerfilSemestre(objetivo) {
+  if (objetivo === 'bacharelado' || objetivo === 'bach-lic') return 'bacharelado';
+  if (objetivo === 'misto' || objetivo === 'comparar') return MODALIDADE_AMBAS;
+  return 'licenciatura';
+}
 
 const ui = {
-  modalidadeInicializada: null,
-  pontoPartida: 'historico', // 'historico' | 'semestre'
+  modalidadeSincronizada: null,
+  objetivo: 'licenciatura',
+  pontoPartida: 'historico',
   semestreBase: 3,
   concluidasSemestre: new Set(),
   periodoInicial: '1',
@@ -27,6 +53,7 @@ const ui = {
   statusCalculo: '',
   erroCalculo: '',
   resultado: null,
+  objetivoUltimoCalculo: null,
   concluidasUltimoCalculo: new Set(),
   workerAtual: null,
   jobSeq: 0
@@ -36,11 +63,15 @@ const FASES_TEXTO = {
   sugerida: 'Montando grade sugerida adaptada ao seu histórico...',
   gulosa: 'Calculando heurística inicial...',
   busca: 'Refinando rota mais curta (beam search)...',
-  leve: 'Buscando alternativa com carga semestral mais leve...'
+  leve: 'Buscando alternativa com carga semestral mais leve...',
+  'lic-bach': 'Calculando caminho Licenciatura → Bacharelado...',
+  'bach-lic': 'Calculando caminho Bacharelado → Licenciatura...',
+  misto: 'Calculando caminho Misto (duas modalidades juntas)...'
 };
 
 function inicializarSemestreBase(app, sem) {
-  const obgs = obrigatoriasDosSemestresAnteriores(app.catalogo.disciplinas, app.modalidadeAtual(), sem);
+  const modSem = modalidadePerfilSemestre(ui.objetivo);
+  const obgs = obrigatoriasDosSemestresAnteriores(app.catalogo.disciplinas, modSem, sem);
   ui.concluidasSemestre = new Set(obgs.map((d) => d.id));
 }
 
@@ -64,37 +95,61 @@ function cancelarWorker() {
 
 function executarPlanejamento(app) {
   cancelarWorker();
-  const modalidade = app.modalidadeAtual();
-  const modalidadeInfo = app.infoModalidadeAtual();
   const { concluidas, cursando } = obterConjuntoInicial(app);
   const maxCreditos = Number.isInteger(Number(ui.maxCreditos)) && Number(ui.maxCreditos) >= 1
     ? Number(ui.maxCreditos)
     : app.limiteCreditosAtual();
 
+  const objetivo = ui.objetivo;
+  const duplo = eObjetivoDuplo(objetivo);
+  const prazoReg = app.curso.prazoMaximoSemestres || 12;
+  const prazoDuplo = app.curso.duplaModalidade?.prazoPlanejamentoDuplo || 16;
+  const modPorId = app.infoModalidadesPorId();
+
   ui.jobSeq += 1;
   const jobId = ui.jobSeq;
   ui.calculando = true;
   ui.erroCalculo = '';
-  ui.statusCalculo = 'Preparando cálculo das rotas...';
+  ui.statusCalculo = duplo ? 'Calculando caminhos de dupla modalidade...' : 'Preparando cálculo das rotas...';
+  ui.objetivoUltimoCalculo = objetivo;
   ui.concluidasUltimoCalculo = new Set([...concluidas, ...cursando]);
   renderizarPagina(app);
 
-  const paramsWorker = {
-    disciplinas: app.catalogo.disciplinas,
-    modalidade,
-    modalidadeInfo,
-    concluidas: [...concluidas],
-    cursando: [...cursando],
-    periodoInicial: ui.periodoInicial,
-    maxCreditos,
-    indisponibilidades: ui.indisponibilidades.map((x) => ({ ...x })),
-    querLogo: [...ui.querLogo],
-    adiar: [...ui.adiar],
-    permitirSemHorario: ui.permitirSemHorario,
-    estrategia: ui.estrategia,
-    maxSemestres: app.curso.prazoMaximoSemestres || 12,
-    busca: { ...BUSCA_PADRAO, tempoMs: 5000 }
-  };
+  const tempoPadrao = objetivo === 'comparar' ? 9000 : duplo ? 6000 : 5000;
+  const paramsWorker = duplo
+    ? {
+        disciplinas: app.catalogo.disciplinas,
+        modalidadeInfos: modPorId,
+        caminho: objetivo,
+        concluidas: [...concluidas],
+        cursando: [...cursando],
+        periodoInicial: ui.periodoInicial,
+        maxCreditos,
+        indisponibilidades: ui.indisponibilidades.map((x) => ({ ...x })),
+        querLogo: [...ui.querLogo],
+        adiar: [...ui.adiar],
+        permitirSemHorario: ui.permitirSemHorario,
+        estrategia: ui.estrategia,
+        maxSemestres: prazoDuplo,
+        prazoRegulamentar: prazoReg,
+        busca: { ...BUSCA_PADRAO, tempoMs: tempoPadrao }
+      }
+    : {
+        disciplinas: app.catalogo.disciplinas,
+        modalidade: objetivo,
+        modalidadeInfo: modPorId[objetivo],
+        concluidas: [...concluidas],
+        cursando: [...cursando],
+        periodoInicial: ui.periodoInicial,
+        maxCreditos,
+        indisponibilidades: ui.indisponibilidades.map((x) => ({ ...x })),
+        querLogo: [...ui.querLogo],
+        adiar: [...ui.adiar],
+        permitirSemHorario: ui.permitirSemHorario,
+        estrategia: ui.estrategia,
+        maxSemestres: prazoReg,
+        busca: { ...BUSCA_PADRAO, tempoMs: tempoPadrao }
+      };
 
   try {
     const worker = new Worker('./js/planejador.worker.js', { type: 'module' });
@@ -104,7 +159,8 @@ function executarPlanejamento(app) {
       if (ev.data?.id !== jobId) return;
       const { tipo, info, resultado, mensagem } = ev.data;
       if (tipo === 'progresso') {
-        ui.statusCalculo = FASES_TEXTO[info?.fase] || 'Calculando...';
+        const textoFase = FASES_TEXTO[info?.fase] || 'Calculando...';
+        ui.statusCalculo = info?.etapa ? `${textoFase} (Fase ${info.etapa})` : textoFase;
         renderizarPagina(app);
       } else if (tipo === 'resultado') {
         cancelarWorker();
@@ -124,27 +180,28 @@ function executarPlanejamento(app) {
     worker.addEventListener('error', () => {
       if (jobId !== ui.jobSeq) return;
       cancelarWorker();
-      executarFallbackLocal(app, paramsWorker);
+      executarFallbackLocal(app, paramsWorker, duplo);
     });
 
     worker.postMessage({ id: jobId, params: paramsWorker });
   } catch {
-    executarFallbackLocal(app, paramsWorker);
+    executarFallbackLocal(app, paramsWorker, duplo);
   }
 }
 
-function executarFallbackLocal(app, paramsWorker) {
+function executarFallbackLocal(app, paramsWorker, duplo) {
   ui.statusCalculo = 'Calculando na aba atual (fallback sem Web Worker)...';
   renderizarPagina(app);
   setTimeout(() => {
     try {
       const { indice } = app.catalogo;
-      const resultado = planejar({
+      const normalizados = {
         ...paramsWorker,
         indice,
         concluidas: new Set(paramsWorker.concluidas),
         cursando: new Set(paramsWorker.cursando)
-      });
+      };
+      const resultado = duplo ? planejarDuplaModalidade(normalizados) : planejar(normalizados);
       ui.calculando = false;
       ui.statusCalculo = '';
       ui.resultado = resultado;
@@ -183,6 +240,25 @@ function rotuloStatusRota(status) {
   return { classe: '', texto: 'Alternativa' };
 }
 
+function badgeItemModalidade(disc, mostrar) {
+  if (!mostrar || !disc) return null;
+  const p = perfilDe(disc, MODALIDADE_AMBAS);
+  if (!p?.abrangencia) return null;
+  if (p.abrangencia === 'comum') return el('span', { class: 'badge badge-comum' }, 'Comum');
+  if (p.abrangencia === 'licenciatura') return el('span', { class: 'badge badge-lic' }, 'Lic');
+  if (p.abrangencia === 'bacharelado') return el('span', { class: 'badge badge-bach' }, 'Bach');
+  return el('span', { class: 'badge badge-opt' }, 'Opt');
+}
+
+function descreverMarcosResumo(rota) {
+  if (!rota?.marcos) return '—';
+  const { marcoLicenciatura, marcoBacharelado } = rota.marcos;
+  const fmt = (n) => (n === 0 ? 'já concluída' : n != null ? `${n}ª etapa` : '—');
+  if (rota.caminho === 'lic-bach') return `Lic: ${fmt(marcoLicenciatura)} | Bach: ${fmt(marcoBacharelado)}`;
+  if (rota.caminho === 'bach-lic') return `Bach: ${fmt(marcoBacharelado)} | Lic: ${fmt(marcoLicenciatura)}`;
+  return `Lic: ${fmt(marcoLicenciatura)} | Bach: ${fmt(marcoBacharelado)}`;
+}
+
 function abrirSemestreNoMontador(app, rota, semestreItem) {
   const historicoRealConcluidas = new Set(
     Object.entries(app.estado.historico || {})
@@ -205,6 +281,13 @@ function abrirSemestreNoMontador(app, rota, semestreItem) {
     }
   }
 
+  // Sincroniza modalidade global do montador caso a rota pertença a outro modo
+  if (ui.objetivoUltimoCalculo === 'licenciatura' || ui.objetivoUltimoCalculo === 'bacharelado') {
+    app.estado.aluno.modalidade = ui.objetivoUltimoCalculo;
+  } else if (eObjetivoDuplo(ui.objetivoUltimoCalculo)) {
+    app.estado.aluno.modalidade = MODALIDADE_AMBAS;
+  }
+
   app.estado.rascunho = {
     periodo: semestreItem.periodo === '2' ? '2' : '1',
     selecao: semestreItem.disciplinas.map((item) => ({
@@ -223,32 +306,44 @@ function renderizarPagina(app) {
   limpar(root);
 
   const { disciplinas, indice } = app.catalogo;
-  const modalidade = app.modalidadeAtual();
+  const modGlobal = app.modalidadeAtual();
 
   if (ui.maxCreditos == null) {
     ui.maxCreditos = app.limiteCreditosAtual();
   }
-  if (ui.modalidadeInicializada !== modalidade) {
-    ui.modalidadeInicializada = modalidade;
+  if (ui.modalidadeSincronizada !== modGlobal) {
+    ui.modalidadeSincronizada = modGlobal;
+    ui.objetivo = objetivoPadraoParaModalidade(modGlobal);
     inicializarSemestreBase(app, ui.semestreBase);
   }
 
+  const duplo = eObjetivoDuplo(ui.objetivo);
+  const modFiltro = modalidadePerfilSemestre(ui.objetivo);
   const { concluidas: concluidasAtuais, cursando: cursandoAtuais } = obterConjuntoInicial(app);
+  const prazoReg = app.curso.prazoMaximoSemestres || 12;
 
   const cab = el('div', { class: 'cabecalho-pagina' },
     el('div', null,
       el('h1', null, 'Planejador de planos e rotas até a formatura'),
-      el('p', { class: 'texto-suave' }, 'Escolha um plano pronto ou configure suas restrições para comparar até 3 rotas válidas.')
+      el('p', { class: 'texto-suave' }, 'Compare rotas para Licenciatura, Bacharelado ou para concluir as duas habilitações (Lic → Bach, Bach → Lic e Misto).')
     )
   );
 
   const avisosTopo = el('div', { class: 'pilha', style: 'gap: 0.5rem; margin-bottom: 1rem;' },
-    el('div', { class: 'aviso-caixa aviso-info' },
+    el('div', { class: 'aviso-caixa aviso-compacto aviso-info' },
       el('div', { class: 'aviso-conteudo' },
         el('strong', null, 'Horários futuros não são conhecidos: '),
         el('span', null, 'as rotas assumem que as turmas e períodos de oferta da minuta atual se repetem nos próximos semestres.')
       )
     ),
+    duplo && app.curso.duplaModalidade?.notaOficial
+      ? el('div', { class: 'aviso-caixa aviso-compacto aviso-info' },
+          el('div', { class: 'aviso-conteudo' },
+            el('strong', null, 'Regra de dupla modalidade: '),
+            el('span', null, app.curso.duplaModalidade.notaOficial)
+          )
+        )
+      : null,
     cursandoAtuais.size > 0
       ? el('div', { class: 'aviso-caixa aviso-aviso' },
           el('div', { class: 'aviso-conteudo' },
@@ -259,32 +354,74 @@ function renderizarPagina(app) {
       : null
   );
 
-  // Planos prontos de data/planos.json
+  // Planos prontos (1 modalidade e 2 modalidades)
+  const planosSimples = (app.planos || []).filter((p) => !p.modalidadeAlvo || p.modalidadeAlvo === 'atual' || p.modalidadeAlvo === 'licenciatura' || p.modalidadeAlvo === 'bacharelado');
+  const planosDuplos = (app.planos || []).filter((p) => ['lic-bach', 'bach-lic', 'misto', 'comparar'].includes(p.modalidadeAlvo));
+
+  const renderCardPlano = (plano) => el('div', { class: 'subbloco pilha', style: 'justify-content: space-between; gap: 0.6rem;' },
+    el('div', null,
+      el('strong', null, plano.nome),
+      el('p', { class: 'texto-suave', style: 'margin: 0.3rem 0 0;' }, plano.descricao)
+    ),
+    el('button', {
+      type: 'button',
+      class: 'btn btn-secundario',
+      disabled: ui.calculando,
+      onClick: () => {
+        if (plano.modalidadeAlvo && plano.modalidadeAlvo !== 'atual') {
+          ui.objetivo = plano.modalidadeAlvo;
+        } else {
+          ui.objetivo = modGlobal === MODALIDADE_AMBAS
+            ? (plano.estrategia === 'sugerida' ? 'misto' : 'comparar')
+            : modGlobal;
+        }
+        ui.estrategia = plano.estrategia === 'sugerida' ? 'sugerida' : 'minimizarSemestres';
+        const opCap = plano.opcoes?.maxCreditos;
+        ui.maxCreditos = opCap === 'limite' || opCap == null
+          ? app.limiteCreditosAtual()
+          : Number(opCap);
+        inicializarSemestreBase(app, ui.semestreBase);
+        executarPlanejamento(app);
+      }
+    }, `Carregar "${plano.nome}"`)
+  );
+
   const painelPlanos = el('section', { class: 'painel pilha', 'aria-label': 'Planos prontos do curso' },
     el('h2', null, 'Planos prontos'),
-    el('p', { class: 'texto-suave', style: 'margin: 0;' }, 'Carrega a configuração recomendada e adapta automaticamente às matérias que você já concluiu.'),
-    el('div', { class: 'form-grade' },
-      (app.planos || []).map((plano) =>
-        el('div', { class: 'subbloco pilha', style: 'justify-content: space-between;' },
-          el('div', null,
-            el('strong', null, plano.nome),
-            el('p', { class: 'texto-suave', style: 'margin: 0.35rem 0 0;' }, plano.descricao)
-          ),
-          el('button', {
-            type: 'button',
-            class: 'btn btn-secundario',
-            disabled: ui.calculando,
-            onClick: () => {
-              ui.estrategia = plano.estrategia === 'sugerida' ? 'sugerida' : 'minimizarSemestres';
-              const opCap = plano.opcoes?.maxCreditos;
-              ui.maxCreditos = opCap === 'limite' || opCap == null
-                ? app.limiteCreditosAtual()
-                : Number(opCap);
-              executarPlanejamento(app);
-            }
-          }, `Carregar "${plano.nome}"`)
+    el('p', { class: 'texto-suave', style: 'margin: 0;' }, 'Carregue uma estratégia pronta de 1 ou 2 modalidades; ela se adapta automaticamente ao histórico marcado.'),
+    el('div', { class: 'form-grade' }, planosSimples.map(renderCardPlano)),
+    planosDuplos.length > 0
+      ? el('div', { class: 'pilha', style: 'gap: 0.45rem; margin-top: 0.25rem;' },
+          el('strong', { class: 'texto-suave' }, 'Planos para fazer as 2 modalidades (Licenciatura + Bacharelado):'),
+          el('div', { class: 'form-grade' }, planosDuplos.map(renderCardPlano))
         )
-      )
+      : null
+  );
+
+  // Seletor dos 6 objetivos
+  const painelObjetivos = el('section', { class: 'painel pilha', 'aria-label': 'Objetivo de formação' },
+    el('h2', null, 'O que você quer planejar?'),
+    el('div', { class: 'objetivos-grid', role: 'radiogroup', 'aria-label': 'Caminho de modalidades' },
+      OBJETIVOS.map((obj) => {
+        const ativo = ui.objetivo === obj.id;
+        return el('button', {
+          type: 'button',
+          role: 'radio',
+          class: `objetivo-card${ativo ? ' ativo' : ''}`,
+          'aria-checked': String(ativo),
+          onClick: () => {
+            ui.objetivo = obj.id;
+            if (ui.objetivo !== 'misto' && ui.objetivo !== 'licenciatura' && ui.objetivo !== 'bacharelado') {
+              ui.estrategia = 'minimizarSemestres';
+            }
+            inicializarSemestreBase(app, ui.semestreBase);
+            renderizarPagina(app);
+          }
+        },
+        el('span', { class: 'objetivo-titulo' }, obj.titulo),
+        el('span', { class: 'objetivo-desc' }, obj.desc)
+        );
+      })
     )
   );
 
@@ -293,10 +430,10 @@ function renderizarPagina(app) {
   if (ui.pontoPartida === 'semestre') {
     const termoSem = normalizarBusca(ui.buscaSemestreBase);
     const todasMod = [...disciplinas]
-      .filter((d) => perfilDe(d, modalidade) != null)
+      .filter((d) => perfilDe(d, modFiltro) != null)
       .sort((a, b) => {
-        const sa = perfilDe(a, modalidade)?.semestreSugerido ?? 99;
-        const sb = perfilDe(b, modalidade)?.semestreSugerido ?? 99;
+        const sa = perfilDe(a, modFiltro)?.semestreSugerido ?? 99;
+        const sb = perfilDe(b, modFiltro)?.semestreSugerido ?? 99;
         return sa - sb || a.id.localeCompare(b.id);
       })
       .filter((d) => !termoSem || `${normalizarBusca(d.id)} ${normalizarBusca(d.nome)}`.includes(termoSem));
@@ -332,10 +469,10 @@ function renderizarPagina(app) {
           })
         )
       ),
-      el('p', { class: 'texto-suave', style: 'margin: 0;' }, `${ui.concluidasSemestre.size} matéria(s) marcada(s) como concluídas antes deste ponto. Marque ou desmarque para corrigir (dependências em aberto).`),
+      el('p', { class: 'texto-suave', style: 'margin: 0;' }, `${ui.concluidasSemestre.size} matéria(s) marcada(s) como concluídas antes deste ponto. Marque ou desmarque para corrigir.`),
       el('div', { class: 'checks-lista', style: 'max-height: 220px; overflow-y: auto; background: #fff; padding: 0.5rem; border: 1px solid var(--border); border-radius: 6px;' },
         todasMod.map((d) => {
-          const p = perfilDe(d, modalidade);
+          const p = perfilDe(d, modFiltro);
           const marc = ui.concluidasSemestre.has(d.id);
           return el('label', { class: 'check-rotulo' },
             el('input', {
@@ -360,7 +497,7 @@ function renderizarPagina(app) {
     limpar(listaPrefBox);
     const termo = normalizarBusca(ui.buscaPref);
     const candidatas = disciplinas
-      .filter((d) => perfilDe(d, modalidade) != null && !concluidasAtuais.has(d.id) && !cursandoAtuais.has(d.id))
+      .filter((d) => perfilDe(d, modFiltro) != null && !concluidasAtuais.has(d.id) && !cursandoAtuais.has(d.id))
       .filter((d) => !termo || `${normalizarBusca(d.id)} ${normalizarBusca(d.nome)}`.includes(termo));
 
     if (!candidatas.length) {
@@ -421,7 +558,9 @@ function renderizarPagina(app) {
   }
   renderPreferencias();
 
-  // Configuração principal
+  // Estratégia só se aplica a modos não comparativos/não sequenciais
+  const permiteSugerida = ui.objetivo === 'licenciatura' || ui.objetivo === 'bacharelado' || ui.objetivo === 'misto';
+
   const painelConfig = el('section', { class: 'painel pilha', 'aria-label': 'Configuração do cálculo' },
     el('h2', null, 'Configurar simulação'),
     el('div', { class: 'checks-lista' },
@@ -470,17 +609,19 @@ function renderizarPagina(app) {
           onChange: (e) => { ui.maxCreditos = Number(e.target.value) || app.limiteCreditosAtual(); }
         })
       ),
-      el('div', { class: 'campo-bloco' },
-        el('label', { for: 'plan-estrategia' }, 'Objetivo principal'),
-        el('select', {
-          id: 'plan-estrategia',
-          class: 'controle-select',
-          onChange: (e) => { ui.estrategia = e.target.value; }
-        },
-        el('option', { value: 'minimizarSemestres', selected: ui.estrategia === 'minimizarSemestres' }, 'Menor número de semestres (comparar até 3 rotas)'),
-        el('option', { value: 'sugerida', selected: ui.estrategia === 'sugerida' }, 'Seguir ordem sugerida do curso')
-        )
-      )
+      permiteSugerida
+        ? el('div', { class: 'campo-bloco' },
+            el('label', { for: 'plan-estrategia' }, 'Critério da rota'),
+            el('select', {
+              id: 'plan-estrategia',
+              class: 'controle-select',
+              onChange: (e) => { ui.estrategia = e.target.value; }
+            },
+            el('option', { value: 'minimizarSemestres', selected: ui.estrategia === 'minimizarSemestres' }, 'Menor número de semestres (comparar até 3 rotas)'),
+            el('option', { value: 'sugerida', selected: ui.estrategia === 'sugerida' }, 'Seguir ordem sugerida')
+            )
+          )
+        : null
     ),
     el('label', { class: 'check-rotulo' },
       el('input', {
@@ -490,7 +631,6 @@ function renderizarPagina(app) {
       }),
       el('span', null, 'Considerar matérias obrigatórias e optativas sem horário publicado na minuta 2027 (SC-CDI2, SC-EDFIN e rol de optativas)')
     ),
-    // Indisponibilidades
     el('div', { class: 'subbloco pilha', style: 'gap: 0.5rem;' },
       el('strong', null, 'Dias e horários indisponíveis'),
       el('div', { class: 'acoes-backup' },
@@ -560,7 +700,6 @@ function renderizarPagina(app) {
           )
         : el('p', { class: 'texto-suave', style: 'margin: 0;' }, 'Nenhum horário bloqueado.')
     ),
-    // Preferências
     el('div', { class: 'pilha', style: 'gap: 0.45rem;' },
       el('strong', null, `Preferências — Quero logo: ${ui.querLogo.join(', ') || 'nenhuma'} • Adiar: ${ui.adiar.join(', ') || 'nenhuma'}`),
       el('input', {
@@ -613,11 +752,13 @@ function renderizarPagina(app) {
   const areaResultados = el('section', { class: 'pilha', 'aria-live': 'polite', 'aria-label': 'Rotas calculadas' });
   const res = ui.resultado;
   if (res) {
+    const modoDuploResultado = Boolean(res.comparacao || res.caminho);
+
     if (res.semAcao) {
       areaResultados.appendChild(
         el('div', { class: 'painel aviso-sucesso' },
           el('h2', null, 'Curso integralizado nas disciplinas!'),
-          el('p', null, 'Não há disciplinas obrigatórias nem créditos mínimos de optativas pendentes para planejar nesta modalidade.')
+          el('p', null, 'Não há disciplinas obrigatórias nem créditos mínimos de optativas pendentes para este objetivo.')
         )
       );
     } else if (res.bloqueios?.length > 0 && res.rotas.length === 0) {
@@ -637,19 +778,26 @@ function renderizarPagina(app) {
       const det = res.limiteInferiorDetalhes;
       areaResultados.appendChild(
         el('div', { class: 'painel pilha' },
-          el('h2', null, `Comparação das rotas encontradas (${res.rotas.length})`),
+          el('h2', null, res.comparacao
+            ? `Comparação dos 3 caminhos de dupla modalidade (${res.rotas.length})`
+            : `Comparação das rotas encontradas (${res.rotas.length})`
+          ),
           det
             ? el('p', { class: 'texto-suave', style: 'margin: 0;' },
-                `Limite inferior teórico: ${det.total} semestre(s) (cadeia de pré-requisitos e oferta: ${det.porCadeia}; créditos restantes ÷ máximo: ${det.porCreditos}).`
+                `Limite inferior teórico${res.comparacao ? ' (Misto)' : ''}: ${det.total} semestre(s) (cadeia de pré-requisitos e oferta: ${det.porCadeia}; créditos restantes ÷ máximo: ${det.porCreditos}).`
               )
-            : null,
+            : (res.limiteInferior != null
+                ? el('p', { class: 'texto-suave', style: 'margin: 0;' }, `Limite inferior sequencial estimado: ${res.limiteInferior} semestre(s).`)
+                : null),
           el('div', { class: 'tabela-wrapper' },
             el('table', { class: 'tabela' },
               el('thead', null,
                 el('tr', null,
-                  el('th', null, 'Rota'),
+                  el('th', null, 'Rota / Caminho'),
                   el('th', null, 'Classificação'),
+                  modoDuploResultado ? el('th', null, 'Formaturas') : null,
                   el('th', null, 'Semestres'),
+                  el('th', null, 'Prazo (12 sem.)'),
                   el('th', null, 'Créditos por semestre'),
                   el('th', null, 'Pico')
                 )
@@ -657,10 +805,17 @@ function renderizarPagina(app) {
               el('tbody', null,
                 res.rotas.map((r) => {
                   const selo = rotuloStatusRota(r.status);
+                  const dentroPrazo = r.nSemestres <= prazoReg;
                   return el('tr', null,
                     el('td', null, el('strong', null, r.rotulo)),
                     el('td', null, el('span', { class: `badge ${selo.classe}` }, selo.texto)),
+                    modoDuploResultado ? el('td', null, descreverMarcosResumo(r)) : null,
                     el('td', null, `${r.nSemestres}`),
+                    el('td', null,
+                      el('span', { class: `badge ${dentroPrazo ? 'badge-sucesso' : 'badge-aviso'}` },
+                        dentroPrazo ? `Dentro (${r.nSemestres} ≤ ${prazoReg})` : `Acima (${r.nSemestres} > ${prazoReg})`
+                      )
+                    ),
                     el('td', null, r.creditosPorSemestre.join(' • ')),
                     el('td', null, `${r.pico} cr`)
                   );
@@ -673,48 +828,87 @@ function renderizarPagina(app) {
 
       for (const rota of res.rotas) {
         const selo = rotuloStatusRota(rota.status);
+        const dentroPrazo = rota.nSemestres <= prazoReg;
+        const ehDuplaRota = Boolean(rota.marcos);
+
+        const renderSemestreCard = (sem) => {
+          const concluiLicNeste = ehDuplaRota && rota.marcos.marcoLicenciatura === sem.indice;
+          const concluiBachNeste = ehDuplaRota && rota.marcos.marcoBacharelado === sem.indice;
+          return el('div', { class: `semestre-box pilha${sem.fase === 2 ? ' fase2' : ''}`, style: 'gap: 0.45rem; justify-content: space-between;' },
+            el('div', null,
+              el('div', { class: 'card-topo' },
+                el('h4', { style: 'margin: 0;' }, `Etapa ${sem.indice} (${sem.periodo}º sem.) — ${sem.creditos} cr (${sem.cargaHoraria}h)`),
+                sem.fase === 2 ? el('span', { class: 'badge badge-bach' }, 'Complementação') : null
+              ),
+              concluiLicNeste || concluiBachNeste
+                ? el('div', { class: 'card-badges', style: 'margin-top: 0.3rem;' },
+                    concluiLicNeste ? el('span', { class: 'badge badge-lic' }, 'Conclui Licenciatura') : null,
+                    concluiBachNeste ? el('span', { class: 'badge badge-bach' }, 'Conclui Bacharelado') : null
+                  )
+                : null,
+              el('ul', { style: 'margin: 0.4rem 0 0 1.1rem; padding: 0; font-size: 0.84rem;' },
+                sem.disciplinas.map((item) => {
+                  const d = indice.get(item.id);
+                  const turma = d && item.turmaId ? turmaPorId(d, item.turmaId) : null;
+                  return el('li', null,
+                    el('strong', null, item.id),
+                    ' ',
+                    badgeItemModalidade(d, ehDuplaRota),
+                    ` — ${d?.nome || item.id} `,
+                    el('span', { class: 'texto-suave' },
+                      `(${d?.creditos || 0} cr; ${turma ? `T.${turma.id} ${descreverTurma(turma)}` : (d?.turmas?.length ? `T.${item.turmaId}` : rotuloOferta(d || { oferta: sem.periodo }) + ', sem horário 2027')})`
+                    )
+                  );
+                })
+              )
+            ),
+            el('button', {
+              type: 'button',
+              class: 'btn btn-secundario btn-pequeno',
+              onClick: () => abrirSemestreNoMontador(app, rota, sem)
+            }, 'Abrir no montador')
+          );
+        };
+
+        let corpoSemestres;
+        if ((rota.caminho === 'lic-bach' || rota.caminho === 'bach-lic') && rota.fase1Semestres > 0 && rota.fase2Semestres > 0) {
+          const semF1 = rota.semestres.slice(0, rota.fase1Semestres);
+          const semF2 = rota.semestres.slice(rota.fase1Semestres);
+          const nomeF1 = rota.primeiraModalidade === 'licenciatura' ? 'Licenciatura' : 'Bacharelado';
+          const nomeF2 = rota.segundaModalidade === 'licenciatura' ? 'Licenciatura' : 'Bacharelado';
+          corpoSemestres = el('div', { class: 'pilha', style: 'gap: 0.75rem;' },
+            el('div', { class: 'semestres-grid' }, semF1.map(renderSemestreCard)),
+            el('div', { class: 'marco-formatura' },
+              el('span', null, `Formatura em ${nomeF1} concluída na Etapa ${rota.fase1Semestres} — início da complementação em ${nomeF2} (+${rota.fase2Semestres} etapa(s))`),
+              el('span', { class: 'badge badge-comum' }, `${rota.fase1Semestres} + ${rota.fase2Semestres} semestres`)
+            ),
+            el('div', { class: 'semestres-grid' }, semF2.map(renderSemestreCard))
+          );
+        } else {
+          corpoSemestres = el('div', { class: 'semestres-grid' }, rota.semestres.map(renderSemestreCard));
+        }
+
         const cardRota = el('article', { class: `rota-card pilha${rota.status === 'otima' || rota.status === 'melhor-encontrada' ? ' recomendada' : ''}` },
           el('div', { class: 'card-topo' },
             el('div', null,
               el('h3', { style: 'margin: 0;' }, `${rota.rotulo} — ${rota.nSemestres} semestre(s)`),
               el('div', { class: 'card-detalhes' },
-                `Carga por semestre: ${rota.creditosPorSemestre.join(' + ')} créditos (pico: ${rota.pico} cr)`
+                `Carga por semestre: ${rota.creditosPorSemestre.join(' + ')} créditos (pico: ${rota.pico} cr)${ehDuplaRota ? ` • ${descreverMarcosResumo(rota)}` : ''}`
               )
             ),
-            el('span', { class: `badge ${selo.classe}` }, selo.texto)
+            el('div', { class: 'card-badges' },
+              el('span', { class: `badge ${selo.classe}` }, selo.texto),
+              el('span', { class: `badge ${dentroPrazo ? 'badge-sucesso' : 'badge-aviso'}` },
+                dentroPrazo ? `Até ${prazoReg} sem.` : `Excede ${prazoReg} sem.`
+              )
+            )
           ),
           rota.observacoes?.length
             ? el('ul', { class: 'lista-avisos' },
                 rota.observacoes.map((obs) => el('li', { class: 'aviso-item aviso-info' }, obs))
               )
             : null,
-          el('div', { class: 'semestres-grid' },
-            rota.semestres.map((sem) =>
-              el('div', { class: 'semestre-box pilha', style: 'gap: 0.45rem; justify-content: space-between;' },
-                el('div', null,
-                  el('h4', null, `Etapa ${sem.indice} (${sem.periodo}º sem. do ano) — ${sem.creditos} cr (${sem.cargaHoraria}h)`),
-                  el('ul', { style: 'margin: 0.35rem 0 0 1.1rem; padding: 0; font-size: 0.84rem;' },
-                    sem.disciplinas.map((item) => {
-                      const d = indice.get(item.id);
-                      const turma = d && item.turmaId ? turmaPorId(d, item.turmaId) : null;
-                      return el('li', null,
-                        el('strong', null, item.id),
-                        ` — ${d?.nome || item.id} `,
-                        el('span', { class: 'texto-suave' },
-                          `(${d?.creditos || 0} cr; ${turma ? `T.${turma.id} ${descreverTurma(turma)}` : (d?.turmas?.length ? `T.${item.turmaId}` : rotuloOferta(d || { oferta: sem.periodo }) + ', sem horário 2027')})`
-                        )
-                      );
-                    })
-                  )
-                ),
-                el('button', {
-                  type: 'button',
-                  class: 'btn btn-secundario btn-pequeno',
-                  onClick: () => abrirSemestreNoMontador(app, rota, sem)
-                }, 'Abrir no montador')
-              )
-            )
-          )
+          corpoSemestres
         );
         areaResultados.appendChild(cardRota);
       }
@@ -724,7 +918,7 @@ function renderizarPagina(app) {
   root.append(
     cab,
     avisosTopo,
-    el('div', { class: 'pilha' }, painelPlanos, painelConfig, areaResultados)
+    el('div', { class: 'pilha' }, painelPlanos, painelObjetivos, painelConfig, areaResultados)
   );
 }
 
