@@ -1,0 +1,9 @@
+{
+  "name": "sitemat",
+  "private": true,
+  "type": "module",
+  "description": "Montador de grades e planejador de formatura do curso de Matemática. Site estático; este arquivo existe só para os testes (node --test).",
+  "scripts": {
+    "test": "node --test"
+  }
+}

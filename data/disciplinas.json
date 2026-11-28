@@ -1,0 +1,2876 @@
+{
+  "versao": 1,
+  "disciplinas": [
+    {
+      "id": "MAT0085",
+      "nome": "Cálculo Diferencial e Integral I",
+      "creditos": 6,
+      "cargaHoraria": 90,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 1
+        },
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 1
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "ter",
+              "inicio": "08:00",
+              "fim": "10:00"
+            },
+            {
+              "dia": "qui",
+              "inicio": "08:00",
+              "fim": "10:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true,
+      "observacao": "A minuta 2027 lista apenas 4 h/semana para 6 créditos. Choque de horário conhecido com Cálculo Diferencial e Integral I / Física Geral I (nota da minuta 2027: o Conselho de Curso orienta procurar a coordenação)."
+    },
+    {
+      "id": "MAT0087",
+      "nome": "Geometria Analítica Plana",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 1
+        },
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 1
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "seg",
+              "inicio": "08:00",
+              "fim": "10:00"
+            },
+            {
+              "dia": "qua",
+              "inicio": "08:00",
+              "fim": "10:00"
+            }
+          ],
+          "grupoAula": "GA-2027"
+        }
+      ],
+      "codigoOficial": true,
+      "observacao": "Em 2027 é oferecida junto com Geometria Analítica Espacial (mesmo horário, código 'Geometria Analítica - 2027')."
+    },
+    {
+      "id": "MAT0089",
+      "nome": "Funções Elementares",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 1
+        },
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 1
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "1",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "seg",
+              "inicio": "08:00",
+              "fim": "10:00"
+            },
+            {
+              "dia": "qua",
+              "inicio": "08:00",
+              "fim": "10:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0090",
+      "nome": "Matemática Elementar",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 1
+        },
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 1
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "1",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "seg",
+              "inicio": "10:00",
+              "fim": "12:00"
+            },
+            {
+              "dia": "qui",
+              "inicio": "14:00",
+              "fim": "16:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "SC-CDI2",
+      "nome": "Cálculo Diferencial e Integral II",
+      "creditos": 6,
+      "cargaHoraria": 90,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 2
+        },
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 2
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "turmas": [],
+      "oferta": "2",
+      "horarioPendente": true,
+      "codigoOficial": false,
+      "motivoSemHorario": "Não oferecida em 2027 (volta em 2028)",
+      "observacao": "Não oferecida em 2027; volta em 2028 (deliberação do Conselho de Curso de 12/11/2026). Horário ainda não publicado e sem código na minuta."
+    },
+    {
+      "id": "FSI2266",
+      "nome": "Física Geral I",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 2
+        },
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 2
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "ter",
+              "inicio": "08:00",
+              "fim": "10:00"
+            },
+            {
+              "dia": "qua",
+              "inicio": "14:00",
+              "fim": "16:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true,
+      "observacao": "Choque de horário conhecido com Cálculo Diferencial e Integral I / Física Geral I (nota da minuta 2027: o Conselho de Curso orienta procurar a coordenação)."
+    },
+    {
+      "id": "EMA9802",
+      "nome": "Introdução à Ciência da Computação",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 2
+        },
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 2
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "ter",
+              "inicio": "16:00",
+              "fim": "18:00"
+            },
+            {
+              "dia": "sex",
+              "inicio": "10:00",
+              "fim": "12:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0092",
+      "nome": "Geometria Euclidiana Plana",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 2
+        },
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 2
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "ter",
+              "inicio": "14:00",
+              "fim": "16:00"
+            },
+            {
+              "dia": "sex",
+              "inicio": "08:00",
+              "fim": "10:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0088",
+      "nome": "Geometria Analítica Espacial",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 2
+        },
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 2
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "seg",
+              "inicio": "08:00",
+              "fim": "10:00"
+            },
+            {
+              "dia": "qua",
+              "inicio": "08:00",
+              "fim": "10:00"
+            }
+          ],
+          "grupoAula": "GA-2027"
+        }
+      ],
+      "codigoOficial": true,
+      "observacao": "Em 2027 é oferecida junto com Geometria Analítica Plana (mesmo horário)."
+    },
+    {
+      "id": "SC-EDFIN",
+      "nome": "Educação Financeira numa Perspectiva Crítica",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 2
+        },
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 2
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "turmas": [],
+      "oferta": "2",
+      "horarioPendente": true,
+      "codigoOficial": false,
+      "motivoSemHorario": "Não oferecida em 2027 (volta em 2030)",
+      "observacao": "Não oferecida em 2027; volta em 2030 (deliberação do Conselho de Curso de 12/11/2026). Horário ainda não publicado e sem código na minuta."
+    },
+    {
+      "id": "MAT0104",
+      "nome": "Cálculo Diferencial e Integral III",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 3
+        },
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 3
+        }
+      },
+      "prerequisitos": [
+        "MAT0085"
+      ],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "1",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "qua",
+              "inicio": "14:00",
+              "fim": "16:00"
+            },
+            {
+              "dia": "sex",
+              "inicio": "08:00",
+              "fim": "10:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0105",
+      "nome": "Geometria Euclidiana Espacial",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 3
+        },
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 3
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "1",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "qui",
+              "inicio": "14:00",
+              "fim": "16:00"
+            },
+            {
+              "dia": "sex",
+              "inicio": "14:00",
+              "fim": "16:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0106",
+      "nome": "Filosofia da Educação: Questões da Educação Matemática",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 3
+        },
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "1",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "ter",
+              "inicio": "16:00",
+              "fim": "18:00"
+            },
+            {
+              "dia": "qui",
+              "inicio": "08:00",
+              "fim": "10:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0107",
+      "nome": "Estruturas Algébricas I",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 3
+        },
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 3
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "1",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "seg",
+              "inicio": "16:00",
+              "fim": "18:00"
+            },
+            {
+              "dia": "qua",
+              "inicio": "16:00",
+              "fim": "18:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "FSI2287",
+      "nome": "Física Geral II",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 3
+        },
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 3
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [
+        "MAT0085"
+      ],
+      "creditosMinimos": 0,
+      "oferta": "1",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "ter",
+              "inicio": "10:00",
+              "fim": "12:00"
+            },
+            {
+              "dia": "qui",
+              "inicio": "16:00",
+              "fim": "18:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0108",
+      "nome": "Álgebra Linear I",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 3
+        },
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 3
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "1",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "ter",
+              "inicio": "14:00",
+              "fim": "16:00"
+            },
+            {
+              "dia": "sex",
+              "inicio": "16:00",
+              "fim": "18:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0109",
+      "nome": "Equações de Diferenças",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 3
+        },
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 3
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [
+        "MAT0085"
+      ],
+      "creditosMinimos": 0,
+      "oferta": "1",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "qua",
+              "inicio": "10:00",
+              "fim": "12:00"
+            },
+            {
+              "dia": "sex",
+              "inicio": "10:00",
+              "fim": "12:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0110",
+      "nome": "Cálculo Diferencial e Integral IV",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 4
+        },
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 4
+        }
+      },
+      "prerequisitos": [
+        "MAT0085",
+        "SC-CDI2"
+      ],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "seg",
+              "inicio": "14:00",
+              "fim": "16:00"
+            },
+            {
+              "dia": "qua",
+              "inicio": "14:00",
+              "fim": "16:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0111",
+      "nome": "Desenho Geométrico e Geometria Descritiva",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 4
+        },
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 4
+        }
+      },
+      "prerequisitos": [
+        "MAT0092"
+      ],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "qua",
+              "inicio": "10:00",
+              "fim": "12:00"
+            },
+            {
+              "dia": "qui",
+              "inicio": "14:00",
+              "fim": "16:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0112",
+      "nome": "Estruturas Algébricas II",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 4
+        },
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 4
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "seg",
+              "inicio": "16:00",
+              "fim": "18:00"
+            },
+            {
+              "dia": "qua",
+              "inicio": "16:00",
+              "fim": "18:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "FSI2288",
+      "nome": "Física Geral III",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 4
+        },
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 4
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [
+        "MAT0110"
+      ],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "ter",
+              "inicio": "10:00",
+              "fim": "12:00"
+            },
+            {
+              "dia": "sex",
+              "inicio": "10:00",
+              "fim": "12:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "EMA9865",
+      "nome": "Cálculo Numérico",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 4
+        },
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 4
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "qui",
+              "inicio": "16:00",
+              "fim": "18:00"
+            },
+            {
+              "dia": "sex",
+              "inicio": "14:00",
+              "fim": "16:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "EDO2128",
+      "nome": "Política Educacional Brasileira",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 4
+        },
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "ter",
+              "inicio": "14:00",
+              "fim": "18:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0123",
+      "nome": "Álgebra Linear II",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 4
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "ter",
+              "inicio": "08:00",
+              "fim": "10:00"
+            },
+            {
+              "dia": "sex",
+              "inicio": "16:00",
+              "fim": "18:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0113",
+      "nome": "Análise Matemática I",
+      "creditos": 6,
+      "cargaHoraria": 90,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 5
+        },
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 5
+        }
+      },
+      "prerequisitos": [
+        "MAT0085",
+        "SC-CDI2"
+      ],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "1",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "seg",
+              "inicio": "08:00",
+              "fim": "10:00"
+            },
+            {
+              "dia": "qua",
+              "inicio": "10:00",
+              "fim": "12:00"
+            },
+            {
+              "dia": "qui",
+              "inicio": "08:00",
+              "fim": "10:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "EMA9866",
+      "nome": "Probabilidade",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 5
+        },
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 5
+        }
+      },
+      "prerequisitos": [
+        "MAT0085"
+      ],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "1",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "ter",
+              "inicio": "08:00",
+              "fim": "10:00"
+            },
+            {
+              "dia": "sex",
+              "inicio": "10:00",
+              "fim": "12:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "EDO2129",
+      "nome": "Didática I",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 5
+        },
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [
+        "MAT0106"
+      ],
+      "creditosMinimos": 0,
+      "oferta": "1",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "qui",
+              "inicio": "14:00",
+              "fim": "18:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "EDO2130",
+      "nome": "Psicologia do Desenvolvimento",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 5
+        },
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "1",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "ter",
+              "inicio": "14:00",
+              "fim": "18:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "EDO2131",
+      "nome": "Prática de Ensino e Estágio Supervisionado I",
+      "creditos": 6,
+      "cargaHoraria": 90,
+      "categoria": "estagio",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 5
+        },
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 96,
+      "oferta": "1",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "seg",
+              "inicio": "14:00",
+              "fim": "16:00"
+            },
+            {
+              "dia": "sex",
+              "inicio": "14:00",
+              "fim": "18:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true,
+      "observacao": "Regra derivada do PPP (estágio 'a partir do terceiro ano'): exige 96 créditos já concluídos, a soma dos créditos dos 4 primeiros semestres da grade sugerida da Licenciatura. Não é um pré-requisito formal do quadro do PPP; confirme com a coordenação."
+    },
+    {
+      "id": "MAT0114",
+      "nome": "História e Sociologia da Educação: Questões da Educação Matemática",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 5
+        },
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "1",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "seg",
+              "inicio": "10:00",
+              "fim": "12:00"
+            },
+            {
+              "dia": "ter",
+              "inicio": "10:00",
+              "fim": "12:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0124",
+      "nome": "Teoria dos Grupos",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 5
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [
+        "MAT0107"
+      ],
+      "creditosMinimos": 0,
+      "oferta": "1",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "ter",
+              "inicio": "14:00",
+              "fim": "16:00"
+            },
+            {
+              "dia": "qui",
+              "inicio": "16:00",
+              "fim": "18:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0115",
+      "nome": "Equações Diferenciais Ordinárias",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 6
+        },
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 6
+        }
+      },
+      "prerequisitos": [
+        "MAT0085",
+        "SC-CDI2"
+      ],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "seg",
+              "inicio": "10:00",
+              "fim": "12:00"
+            },
+            {
+              "dia": "qui",
+              "inicio": "08:00",
+              "fim": "10:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "EMA9867",
+      "nome": "Estatística",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 6
+        },
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 6
+        }
+      },
+      "prerequisitos": [
+        "EMA9866"
+      ],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "qui",
+              "inicio": "14:00",
+              "fim": "16:00"
+            },
+            {
+              "dia": "sex",
+              "inicio": "14:00",
+              "fim": "16:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "EDO2132",
+      "nome": "Didática II",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 6
+        },
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [
+        "EDO2129"
+      ],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "ter",
+              "inicio": "14:00",
+              "fim": "18:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "EDO2133",
+      "nome": "Psicologia da Aprendizagem",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 6
+        },
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "qua",
+              "inicio": "08:00",
+              "fim": "12:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "EDO2134",
+      "nome": "Prática de Ensino e Estágio Supervisionado II",
+      "creditos": 7,
+      "cargaHoraria": 105,
+      "categoria": "estagio",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 6
+        },
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [
+        "EDO2131"
+      ],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "seg",
+              "inicio": "08:00",
+              "fim": "10:00"
+            },
+            {
+              "dia": "sex",
+              "inicio": "08:00",
+              "fim": "12:00"
+            },
+            {
+              "dia": "sex",
+              "inicio": "18:00",
+              "fim": "19:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0116",
+      "nome": "Matemática da Educação Básica",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 6
+        },
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "ter",
+              "inicio": "10:00",
+              "fim": "12:00"
+            },
+            {
+              "dia": "sex",
+              "inicio": "16:00",
+              "fim": "18:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0125",
+      "nome": "Análise Matemática II",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 6
+        }
+      },
+      "prerequisitos": [
+        "MAT0085",
+        "SC-CDI2"
+      ],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "ter",
+              "inicio": "10:00",
+              "fim": "12:00"
+            },
+            {
+              "dia": "sex",
+              "inicio": "16:00",
+              "fim": "18:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0126",
+      "nome": "Geometria Diferencial",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 6
+        }
+      },
+      "prerequisitos": [
+        "MAT0104",
+        "MAT0108"
+      ],
+      "correquisitos": [
+        "MAT0110"
+      ],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "ter",
+              "inicio": "08:00",
+              "fim": "10:00"
+            },
+            {
+              "dia": "sex",
+              "inicio": "10:00",
+              "fim": "12:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0127",
+      "nome": "Espaços Topológicos",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 6
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "qua",
+              "inicio": "08:00",
+              "fim": "10:00"
+            },
+            {
+              "dia": "sex",
+              "inicio": "08:00",
+              "fim": "10:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0117",
+      "nome": "Espaços Métricos",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 7
+        },
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 5
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "1",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "seg",
+              "inicio": "14:00",
+              "fim": "16:00"
+            },
+            {
+              "dia": "qua",
+              "inicio": "08:00",
+              "fim": "10:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0118",
+      "nome": "Teoria dos Números",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 7
+        },
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 5
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "1",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "seg",
+              "inicio": "10:00",
+              "fim": "12:00"
+            },
+            {
+              "dia": "sex",
+              "inicio": "08:00",
+              "fim": "10:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0119",
+      "nome": "Funções de Variável Complexa I",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 7
+        },
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 7
+        }
+      },
+      "prerequisitos": [
+        "MAT0085",
+        "SC-CDI2"
+      ],
+      "correquisitos": [
+        "MAT0104"
+      ],
+      "creditosMinimos": 0,
+      "oferta": "1",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "seg",
+              "inicio": "16:00",
+              "fim": "18:00"
+            },
+            {
+              "dia": "ter",
+              "inicio": "10:00",
+              "fim": "12:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "EDO2135",
+      "nome": "Prática de Ensino e Estágio Supervisionado III",
+      "creditos": 7,
+      "cargaHoraria": 105,
+      "categoria": "estagio",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 7
+        },
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [
+        "EDO2134"
+      ],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "1",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "seg",
+              "inicio": "18:00",
+              "fim": "19:00"
+            },
+            {
+              "dia": "ter",
+              "inicio": "14:00",
+              "fim": "16:00"
+            },
+            {
+              "dia": "qui",
+              "inicio": "10:00",
+              "fim": "12:00"
+            },
+            {
+              "dia": "qui",
+              "inicio": "14:00",
+              "fim": "16:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "EDO2240",
+      "nome": "Libras, Educação Especial e Inclusiva",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 8
+        },
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "1",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "qua",
+              "inicio": "14:00",
+              "fim": "18:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true,
+      "observacao": "No PPP está no 4º ano/2º semestre; a minuta 2027 oferece no 1º semestre."
+    },
+    {
+      "id": "MAT0120",
+      "nome": "História da Matemática",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 8
+        },
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "seg",
+              "inicio": "14:00",
+              "fim": "16:00"
+            },
+            {
+              "dia": "sex",
+              "inicio": "08:00",
+              "fim": "10:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0121",
+      "nome": "Matemática Elementar do Ponto de Vista Avançado",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 8
+        },
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "seg",
+              "inicio": "16:00",
+              "fim": "18:00"
+            },
+            {
+              "dia": "qua",
+              "inicio": "14:00",
+              "fim": "16:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0122",
+      "nome": "Tecnologia no Ensino de Matemática",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 8
+        },
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "seg",
+              "inicio": "08:00",
+              "fim": "10:00"
+            },
+            {
+              "dia": "qua",
+              "inicio": "16:00",
+              "fim": "18:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "EDO2136",
+      "nome": "Prática de Ensino e Estágio Supervisionado IV",
+      "creditos": 7,
+      "cargaHoraria": 105,
+      "categoria": "estagio",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 8
+        },
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [
+        "EDO2135"
+      ],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "seg",
+              "inicio": "18:00",
+              "fim": "19:00"
+            },
+            {
+              "dia": "ter",
+              "inicio": "08:00",
+              "fim": "10:00"
+            },
+            {
+              "dia": "ter",
+              "inicio": "14:00",
+              "fim": "18:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "EMA9868",
+      "nome": "Métodos Matemáticos para Física",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 7
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "1",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "seg",
+              "inicio": "10:00",
+              "fim": "12:00"
+            },
+            {
+              "dia": "qua",
+              "inicio": "14:00",
+              "fim": "16:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0128",
+      "nome": "Análise Matemática III",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 7
+        }
+      },
+      "prerequisitos": [
+        "MAT0085",
+        "SC-CDI2",
+        "MAT0104"
+      ],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "1",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "ter",
+              "inicio": "08:00",
+              "fim": "10:00"
+            },
+            {
+              "dia": "qua",
+              "inicio": "16:00",
+              "fim": "18:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0129",
+      "nome": "Teoria da Medida e Integração",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 7
+        }
+      },
+      "prerequisitos": [
+        "MAT0125"
+      ],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "1",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "ter",
+              "inicio": "19:00",
+              "fim": "21:00"
+            },
+            {
+              "dia": "qui",
+              "inicio": "14:00",
+              "fim": "16:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0130",
+      "nome": "Funções de Variável Complexa II",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 8
+        }
+      },
+      "prerequisitos": [
+        "MAT0119"
+      ],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "seg",
+              "inicio": "14:00",
+              "fim": "16:00"
+            },
+            {
+              "dia": "qua",
+              "inicio": "14:00",
+              "fim": "16:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0131",
+      "nome": "Teoria dos Conjuntos",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 8
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "ter",
+              "inicio": "10:00",
+              "fim": "12:00"
+            },
+            {
+              "dia": "qua",
+              "inicio": "16:00",
+              "fim": "18:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0132",
+      "nome": "Matemática na Comunidade",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 8
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "seg",
+              "inicio": "08:00",
+              "fim": "10:00"
+            },
+            {
+              "dia": "ter",
+              "inicio": "16:00",
+              "fim": "18:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0133",
+      "nome": "Teoria dos Corpos",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "bacharelado": {
+          "tipo": "obrigatoria",
+          "semestreSugerido": 8
+        }
+      },
+      "prerequisitos": [
+        "MAT0107",
+        "MAT0112"
+      ],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "seg",
+              "inicio": "16:00",
+              "fim": "18:00"
+            },
+            {
+              "dia": "ter",
+              "inicio": "14:00",
+              "fim": "16:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0153",
+      "nome": "Modelagem Matemática para a Educação Básica",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        },
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "1",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "qua",
+              "inicio": "16:00",
+              "fim": "18:00"
+            },
+            {
+              "dia": "qui",
+              "inicio": "16:00",
+              "fim": "18:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0137",
+      "nome": "Análise Funcional",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "qua",
+              "inicio": "08:00",
+              "fim": "10:00"
+            },
+            {
+              "dia": "qui",
+              "inicio": "16:00",
+              "fim": "18:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "MAT0149",
+      "nome": "Geometrias Não-Euclidianas",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "oferta": "2",
+      "turmas": [
+        {
+          "id": "A",
+          "horarios": [
+            {
+              "dia": "qua",
+              "inicio": "10:00",
+              "fim": "12:00"
+            },
+            {
+              "dia": "sex",
+              "inicio": "10:00",
+              "fim": "12:00"
+            }
+          ]
+        }
+      ],
+      "codigoOficial": true
+    },
+    {
+      "id": "OPT-AN-COMPLEXA",
+      "nome": "Tópicos de Análise Complexa",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "turmas": [],
+      "oferta": "ambos",
+      "horarioPendente": true,
+      "codigoOficial": false,
+      "motivoSemHorario": "Do rol do PPP 2023; sem turma publicada na minuta 2027",
+      "observacao": "Faz parte do rol de optativas do PPP 2023 (oferta 1º ou 2º semestre), mas não consta na minuta de horários 2027."
+    },
+    {
+      "id": "OPT-AN-MATEMATICA",
+      "nome": "Tópicos de Análise Matemática",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "turmas": [],
+      "oferta": "ambos",
+      "horarioPendente": true,
+      "codigoOficial": false,
+      "motivoSemHorario": "Do rol do PPP 2023; sem turma publicada na minuta 2027",
+      "observacao": "Faz parte do rol de optativas do PPP 2023 (oferta 1º ou 2º semestre), mas não consta na minuta de horários 2027."
+    },
+    {
+      "id": "OPT-EQ-DIFERENCIAIS",
+      "nome": "Tópicos de Equações Diferenciais",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "turmas": [],
+      "oferta": "ambos",
+      "horarioPendente": true,
+      "codigoOficial": false,
+      "motivoSemHorario": "Do rol do PPP 2023; sem turma publicada na minuta 2027",
+      "observacao": "Faz parte do rol de optativas do PPP 2023 (oferta 1º ou 2º semestre), mas não consta na minuta de horários 2027."
+    },
+    {
+      "id": "OPT-ESTATISTICA",
+      "nome": "Tópicos de Estatística",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "turmas": [],
+      "oferta": "ambos",
+      "horarioPendente": true,
+      "codigoOficial": false,
+      "motivoSemHorario": "Do rol do PPP 2023; sem turma publicada na minuta 2027",
+      "observacao": "Faz parte do rol de optativas do PPP 2023 (oferta 1º ou 2º semestre), mas não consta na minuta de horários 2027."
+    },
+    {
+      "id": "OPT-GEOMETRIA",
+      "nome": "Tópicos de Geometria",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "turmas": [],
+      "oferta": "ambos",
+      "horarioPendente": true,
+      "codigoOficial": false,
+      "motivoSemHorario": "Do rol do PPP 2023; sem turma publicada na minuta 2027",
+      "observacao": "Faz parte do rol de optativas do PPP 2023 (oferta 1º ou 2º semestre), mas não consta na minuta de horários 2027."
+    },
+    {
+      "id": "OPT-FISICA",
+      "nome": "Tópicos de Física",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "turmas": [],
+      "oferta": "ambos",
+      "horarioPendente": true,
+      "codigoOficial": false,
+      "motivoSemHorario": "Do rol do PPP 2023; sem turma publicada na minuta 2027",
+      "observacao": "Faz parte do rol de optativas do PPP 2023 (oferta 1º ou 2º semestre), mas não consta na minuta de horários 2027."
+    },
+    {
+      "id": "OPT-ASTRONOMIA",
+      "nome": "Tópicos de Astronomia",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "turmas": [],
+      "oferta": "ambos",
+      "horarioPendente": true,
+      "codigoOficial": false,
+      "motivoSemHorario": "Do rol do PPP 2023; sem turma publicada na minuta 2027",
+      "observacao": "Faz parte do rol de optativas do PPP 2023 (oferta 1º ou 2º semestre), mas não consta na minuta de horários 2027."
+    },
+    {
+      "id": "OPT-COMPUTACAO",
+      "nome": "Tópicos de Ciência da Computação",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "turmas": [],
+      "oferta": "ambos",
+      "horarioPendente": true,
+      "codigoOficial": false,
+      "motivoSemHorario": "Do rol do PPP 2023; sem turma publicada na minuta 2027",
+      "observacao": "Faz parte do rol de optativas do PPP 2023 (oferta 1º ou 2º semestre), mas não consta na minuta de horários 2027."
+    },
+    {
+      "id": "OPT-ALGEBRA",
+      "nome": "Tópicos de Álgebra",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "turmas": [],
+      "oferta": "ambos",
+      "horarioPendente": true,
+      "codigoOficial": false,
+      "motivoSemHorario": "Do rol do PPP 2023; sem turma publicada na minuta 2027",
+      "observacao": "Faz parte do rol de optativas do PPP 2023 (oferta 1º ou 2º semestre), mas não consta na minuta de horários 2027."
+    },
+    {
+      "id": "OPT-TOPOLOGIA",
+      "nome": "Tópicos de Topologia",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "turmas": [],
+      "oferta": "ambos",
+      "horarioPendente": true,
+      "codigoOficial": false,
+      "motivoSemHorario": "Do rol do PPP 2023; sem turma publicada na minuta 2027",
+      "observacao": "Faz parte do rol de optativas do PPP 2023 (oferta 1º ou 2º semestre), mas não consta na minuta de horários 2027."
+    },
+    {
+      "id": "OPT-MAT-APLICADA",
+      "nome": "Tópicos de Matemática Aplicada",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "turmas": [],
+      "oferta": "ambos",
+      "horarioPendente": true,
+      "codigoOficial": false,
+      "motivoSemHorario": "Do rol do PPP 2023; sem turma publicada na minuta 2027",
+      "observacao": "Faz parte do rol de optativas do PPP 2023 (oferta 1º ou 2º semestre), mas não consta na minuta de horários 2027."
+    },
+    {
+      "id": "OPT-ANEIS-MODULOS",
+      "nome": "Anéis e Módulos",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "turmas": [],
+      "oferta": "ambos",
+      "horarioPendente": true,
+      "codigoOficial": false,
+      "motivoSemHorario": "Do rol do PPP 2023; sem turma publicada na minuta 2027",
+      "observacao": "Faz parte do rol de optativas do PPP 2023 (oferta 1º ou 2º semestre), mas não consta na minuta de horários 2027."
+    },
+    {
+      "id": "OPT-ALG-MULTILINEAR",
+      "nome": "Álgebra Multilinear",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "turmas": [],
+      "oferta": "ambos",
+      "horarioPendente": true,
+      "codigoOficial": false,
+      "motivoSemHorario": "Do rol do PPP 2023; sem turma publicada na minuta 2027",
+      "observacao": "Faz parte do rol de optativas do PPP 2023 (oferta 1º ou 2º semestre), mas não consta na minuta de horários 2027."
+    },
+    {
+      "id": "OPT-INTRO-EDP",
+      "nome": "Introdução às Equações Diferenciais Parciais",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "turmas": [],
+      "oferta": "ambos",
+      "horarioPendente": true,
+      "codigoOficial": false,
+      "motivoSemHorario": "Do rol do PPP 2023; sem turma publicada na minuta 2027",
+      "observacao": "Faz parte do rol de optativas do PPP 2023 (oferta 1º ou 2º semestre), mas não consta na minuta de horários 2027."
+    },
+    {
+      "id": "OPT-GEOM-DIFERENCIAL",
+      "nome": "Tópicos de Geometria Diferencial",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "turmas": [],
+      "oferta": "ambos",
+      "horarioPendente": true,
+      "codigoOficial": false,
+      "motivoSemHorario": "Do rol do PPP 2023; sem turma publicada na minuta 2027",
+      "observacao": "Faz parte do rol de optativas do PPP 2023 (oferta 1º ou 2º semestre), mas não consta na minuta de horários 2027."
+    },
+    {
+      "id": "OPT-TOP-EDMAT",
+      "nome": "Tópicos Especiais em Educação Matemática",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        },
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "turmas": [],
+      "oferta": "ambos",
+      "horarioPendente": true,
+      "codigoOficial": false,
+      "motivoSemHorario": "Do rol do PPP 2023; sem turma publicada na minuta 2027",
+      "observacao": "Faz parte do rol de optativas do PPP 2023 (oferta 1º ou 2º semestre), mas não consta na minuta de horários 2027."
+    },
+    {
+      "id": "OPT-LAB-EDMAT-EF",
+      "nome": "Laboratório de Educação Matemática para o Ensino Fundamental",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        },
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "turmas": [],
+      "oferta": "ambos",
+      "horarioPendente": true,
+      "codigoOficial": false,
+      "motivoSemHorario": "Do rol do PPP 2023; sem turma publicada na minuta 2027",
+      "observacao": "Faz parte do rol de optativas do PPP 2023 (oferta 1º ou 2º semestre), mas não consta na minuta de horários 2027."
+    },
+    {
+      "id": "OPT-LAB-EDMAT-EM",
+      "nome": "Laboratório de Educação Matemática para o Ensino Médio",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        },
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "turmas": [],
+      "oferta": "ambos",
+      "horarioPendente": true,
+      "codigoOficial": false,
+      "motivoSemHorario": "Do rol do PPP 2023; sem turma publicada na minuta 2027",
+      "observacao": "Faz parte do rol de optativas do PPP 2023 (oferta 1º ou 2º semestre), mas não consta na minuta de horários 2027."
+    },
+    {
+      "id": "OPT-EDMAT-INCLUSAO",
+      "nome": "Educação Matemática e Inclusão",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        },
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "turmas": [],
+      "oferta": "ambos",
+      "horarioPendente": true,
+      "codigoOficial": false,
+      "motivoSemHorario": "Do rol do PPP 2023; sem turma publicada na minuta 2027",
+      "observacao": "Faz parte do rol de optativas do PPP 2023 (oferta 1º ou 2º semestre), mas não consta na minuta de horários 2027."
+    },
+    {
+      "id": "OPT-GEOM-DINAMICA",
+      "nome": "Geometria Dinâmica: o ensino de Geometria por meio de softwares",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        },
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "turmas": [],
+      "oferta": "ambos",
+      "horarioPendente": true,
+      "codigoOficial": false,
+      "motivoSemHorario": "Do rol do PPP 2023; sem turma publicada na minuta 2027",
+      "observacao": "Faz parte do rol de optativas do PPP 2023 (oferta 1º ou 2º semestre), mas não consta na minuta de horários 2027."
+    },
+    {
+      "id": "OPT-TOP-EDUCACAO",
+      "nome": "Tópicos de Educação",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        },
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "turmas": [],
+      "oferta": "ambos",
+      "horarioPendente": true,
+      "codigoOficial": false,
+      "motivoSemHorario": "Do rol do PPP 2023; sem turma publicada na minuta 2027",
+      "observacao": "Faz parte do rol de optativas do PPP 2023 (oferta 1º ou 2º semestre), mas não consta na minuta de horários 2027."
+    },
+    {
+      "id": "OPT-TEND-PESQUISA",
+      "nome": "Tendências de pesquisa em Educação Matemática e suas relações com o ensino de Matemática",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        },
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "turmas": [],
+      "oferta": "ambos",
+      "horarioPendente": true,
+      "codigoOficial": false,
+      "motivoSemHorario": "Do rol do PPP 2023; sem turma publicada na minuta 2027",
+      "observacao": "Faz parte do rol de optativas do PPP 2023 (oferta 1º ou 2º semestre), mas não consta na minuta de horários 2027."
+    },
+    {
+      "id": "OPT-ETNOMATEMATICA",
+      "nome": "Matemática, Cultura e Etnomatemática",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        },
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "turmas": [],
+      "oferta": "ambos",
+      "horarioPendente": true,
+      "codigoOficial": false,
+      "motivoSemHorario": "Do rol do PPP 2023; sem turma publicada na minuta 2027",
+      "observacao": "Faz parte do rol de optativas do PPP 2023 (oferta 1º ou 2º semestre), mas não consta na minuta de horários 2027."
+    },
+    {
+      "id": "OPT-LIVROS-DIDATICOS",
+      "nome": "Análise de livros didáticos e materiais didáticos",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        },
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "turmas": [],
+      "oferta": "ambos",
+      "horarioPendente": true,
+      "codigoOficial": false,
+      "motivoSemHorario": "Do rol do PPP 2023; sem turma publicada na minuta 2027",
+      "observacao": "Faz parte do rol de optativas do PPP 2023 (oferta 1º ou 2º semestre), mas não consta na minuta de horários 2027."
+    },
+    {
+      "id": "OPT-RESOL-PROBLEMAS",
+      "nome": "Resolução de Problemas na Educação Básica",
+      "creditos": 4,
+      "cargaHoraria": 60,
+      "categoria": "regular",
+      "perfis": {
+        "licenciatura": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        },
+        "bacharelado": {
+          "tipo": "optativa",
+          "semestreSugerido": null
+        }
+      },
+      "prerequisitos": [],
+      "correquisitos": [],
+      "creditosMinimos": 0,
+      "turmas": [],
+      "oferta": "ambos",
+      "horarioPendente": true,
+      "codigoOficial": false,
+      "motivoSemHorario": "Do rol do PPP 2023; sem turma publicada na minuta 2027",
+      "observacao": "Faz parte do rol de optativas do PPP 2023 (oferta 1º ou 2º semestre), mas não consta na minuta de horários 2027."
+    }
+  ]
+}

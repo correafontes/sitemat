@@ -1,0 +1,46 @@
+{
+  "versao": 1,
+  "dadosExemplo": false,
+  "instituicao": "Universidade Estadual Paulista \"Júlio de Mesquita Filho\" (Unesp)",
+  "campus": "Câmpus de Rio Claro - Instituto de Geociências e Ciências Exatas (IGCE)",
+  "curso": "Matemática",
+  "curriculo": "2023",
+  "turno": "Integral",
+  "disciplinasAnuais": false,
+  "prazoMinimoSemestres": 8,
+  "prazoMaximoSemestres": 12,
+  "limiteCreditosSemestre": 28,
+  "limiteCreditosConfirmado": false,
+  "limiteCreditosNota": "O PPP não informa limite de créditos por semestre. O valor 28 é provisório: é a maior carga semestral da grade sugerida da Licenciatura. Confirme com a coordenação e ajuste no montador ou em data/curso.json.",
+  "horariosReferencia": {
+    "ano": 2027,
+    "situacao": "minuta",
+    "atualizadoEm": "2026-11-18",
+    "texto": "Horários da minuta de 2027 (atualizada em 18/11/2026). É um rascunho: confirme no sistema oficial antes de se matricular. Para semestres futuros, o site supõe que as turmas se repetem."
+  },
+  "fontes": [
+    "Projeto Político Pedagógico do Curso de Matemática (2023), IGCE - Unesp Rio Claro",
+    "Minuta de horários 2027 do IGCE - Unesp Rio Claro, currículo 2023 (atualizada em 18/11/2026)"
+  ],
+  "avisoGeral": "Este site é uma ferramenta de apoio e não substitui o sistema oficial de matrícula nem a orientação da coordenação do curso.",
+  "modalidades": [
+    {
+      "id": "licenciatura",
+      "nome": "Licenciatura",
+      "creditosOptativas": 8,
+      "horasAtividades": 210,
+      "nomeAtividades": "ATPA (Atividades Teórico-Práticas de Aprofundamento)",
+      "trabalhoConclusao": false,
+      "textoRequisitos": "166 créditos em disciplinas obrigatórias, 27 créditos de estágio supervisionado (4 disciplinas), 8 créditos (2 disciplinas) de optativas do rol da Licenciatura e 210 horas de ATPA. Não há TCC."
+    },
+    {
+      "id": "bacharelado",
+      "nome": "Bacharelado",
+      "creditosOptativas": 8,
+      "horasAtividades": 210,
+      "nomeAtividades": "Atividades complementares",
+      "trabalhoConclusao": false,
+      "textoRequisitos": "166 créditos em disciplinas obrigatórias, 8 créditos (2 disciplinas) de optativas e 210 horas de atividades complementares. Não há estágio nem TCC. São optativas do Bacharelado as obrigatórias da Licenciatura que não são obrigatórias dele, o rol da Licenciatura e o rol próprio do Bacharelado."
+    }
+  ]
+}

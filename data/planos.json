@@ -1,0 +1,26 @@
+{
+  "versao": 1,
+  "planos": [
+    {
+      "id": "sugerida",
+      "nome": "Grade sugerida do curso",
+      "descricao": "Segue a ordem de semestres do PPP. Matérias que você já fez saem do caminho, as atrasadas entram primeiro e o restante avança na ordem sugerida.",
+      "estrategia": "sugerida",
+      "opcoes": { "maxCreditos": "limite" }
+    },
+    {
+      "id": "rapido",
+      "nome": "Formar mais rápido",
+      "descricao": "Procura o menor número de semestres possível, usando o limite de créditos do curso.",
+      "estrategia": "minimizarSemestres",
+      "opcoes": { "maxCreditos": "limite" }
+    },
+    {
+      "id": "reduzida",
+      "nome": "Carga reduzida (para quem trabalha)",
+      "descricao": "Limita a 16 créditos por semestre e procura o menor número de semestres dentro desse limite. Você pode ajustar o máximo e os horários indisponíveis depois de carregar.",
+      "estrategia": "minimizarSemestres",
+      "opcoes": { "maxCreditos": 16 }
+    }
+  ]
+}
